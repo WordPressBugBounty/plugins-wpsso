@@ -11,8 +11,8 @@ Contributors: jsmoriss
 Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.1
-WC Tested Up To: 11.0.1
-Stable Tag: 22.6.1
+WC Tested Up To: 11.1.0
+Stable Tag: 22.7.0
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,6 +271,23 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 <p><strong>WPSSO Core Standard edition users (ie. the plugin hosted on WordPress.org) have access to <a href="https://wordpress.org/plugins/wpsso/advanced/">the latest development version under the Advanced Options section</a>.</strong></p>
 
 <h3>Changelog / Release Notes</h3>
+
+**Version 22.7.0 (2026/09/12)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* Added a body tag class with the product type for WooCommerce products.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Added a new 'wpsso_body_class' filter.
+	* Added a new `WpssoIntegEcomWooCommerce->filter_body_class()` method.
+	* Updated the `SucomUtil::sanitize_meta_key()` method to remove single and double quotes.
+* **Requires At Least**
+	* PHP v7.4.33.
+	* WordPress v6.0.
+	* WPSSO Update Manager v7.2.0 (for Premium edition).
 
 **Version 22.6.1 (2026/09/01)**
 
@@ -533,6 +550,10 @@ WPSSO Core can reduce its use of the WordPress transients cache (used by plugins
 	* WPSSO Update Manager v7.2.0 (for Premium edition).
 
 == Upgrade Notice ==
+
+= 22.7.0 =
+
+(2026/09/12) Added a body tag class with the product type for WooCommerce products.
 
 = 22.6.1 =
 
