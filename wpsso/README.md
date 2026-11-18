@@ -3,10 +3,10 @@
 <table>
 <tr><th align="right" valign="top" nowrap>Plugin Name</th><td>WPSSO Core</td></tr>
 <tr><th align="right" valign="top" nowrap>Summary</th><td>Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.</td></tr>
-<tr><th align="right" valign="top" nowrap>Stable Version</th><td>22.7.0</td></tr>
+<tr><th align="right" valign="top" nowrap>Stable Version</th><td>22.7.1</td></tr>
 <tr><th align="right" valign="top" nowrap>Requires PHP</th><td>7.4.33 or newer</td></tr>
 <tr><th align="right" valign="top" nowrap>Requires WordPress</th><td>6.0 or newer</td></tr>
-<tr><th align="right" valign="top" nowrap>Tested Up To WordPress</th><td>7.1.3</td></tr>
+<tr><th align="right" valign="top" nowrap>Tested Up To WordPress</th><td>7.1.4</td></tr>
 <tr><th align="right" valign="top" nowrap>Tested Up To WooCommerce</th><td>11.1.2</td></tr>
 <tr><th align="right" valign="top" nowrap>Contributors</th><td>jsmoriss</td></tr>
 <tr><th align="right" valign="top" nowrap>License</th><td><a href="https://wpsso.com/wp-content/plugins/wpsso/license/premium.txt">GPLv3</a></td></tr>
@@ -125,7 +125,6 @@
 <li><a href="https://wordpress.org/plugins/wp-recipe-maker/">WP Recipe Maker</a></li>
 <li>WPML</li>
 <li><a href="https://wordpress.org/plugins/yith-woocommerce-brands-add-on/">YITH WooCommerce Brands Add-on</a></li>
-<li><a href="https://wordpress.org/plugins/yotpo-social-reviews-for-woocommerce/">Yotpo Social Reviews for WooCommerce</a></li>
 </ul>
 
 <p><strong>Supports additional WooCommerce product attributes:</strong></p>
