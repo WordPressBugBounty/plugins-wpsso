@@ -10,9 +10,9 @@ Tags: schema, woocommerce, search results, optimize, meta tags
 Contributors: jsmoriss
 Requires PHP: 7.4.33
 Requires At Least: 6.0
-Tested Up To: 7.1.4
-WC Tested Up To: 11.1.2
-Stable Tag: 22.7.1
+Tested Up To: 7.2
+WC Tested Up To: 11.3
+Stable Tag: 22.7.2
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -270,6 +270,22 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 <p><strong>WPSSO Core Standard edition users (ie. the plugin hosted on WordPress.org) have access to <a href="https://wordpress.org/plugins/wpsso/advanced/">the latest development version under the Advanced Options section</a>.</strong></p>
 
 <h3>Changelog / Release Notes</h3>
+
+**Version 22.7.2 (2026/11/25)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* Fixed deprecated jQuery function calls.
+	* Fixed `SucomUtil::get_multi_values()` to include non-suffixed (ie. non-multi) option keys.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33.
+	* WordPress v6.0.
+	* WPSSO Update Manager v7.2.0 (for Premium edition).
 
 **Version 22.7.1 (2026/11/18)**
 
@@ -564,6 +580,10 @@ WPSSO Core can reduce its use of the WordPress transients cache (used by plugins
 	* WPSSO Update Manager v7.2.0 (for Premium edition).
 
 == Upgrade Notice ==
+
+= 22.7.2 =
+
+(2026/11/25) Fixed deprecated jQuery function calls. Fixed `SucomUtil::get_multi_values()` to include non-suffixed (ie. non-multi) option keys.
 
 = 22.7.1 =
 
