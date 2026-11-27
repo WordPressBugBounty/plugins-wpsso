@@ -3727,7 +3727,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 					$offer_opts = array();
 
 					foreach ( array(
-						'offer_name'     => 'schema_' . $type . '_offer_name',
+						'offer_name'     => 'schema_' . $type . '_offer',
 						'offer_url'      => 'schema_' . $type . '_offer_url',
 						'offer_price'    => 'schema_' . $type . '_offer_price',
 						'offer_currency' => 'schema_' . $type . '_offer_currency',
