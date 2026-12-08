@@ -1638,21 +1638,13 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$is_admin = is_admin();	// Optimize and call once.
 
-			if ( ! function_exists( 'mb_convert_encoding' ) ) {
-
-				$this->php_function_missing( 'mb_convert_encoding()', __METHOD__ );
-
-				return false;
-			}
-
 			if ( ! class_exists( 'DOMDocument' ) ) {
 
 				$this->php_class_missing( 'DOMDocument', __METHOD__ );
 
 				return false;
-			}
 
-			if ( empty( $request ) ) {	// Just in case.
+			} elseif ( empty( $request ) ) {	// Just in case.
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1660,9 +1652,8 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 
 				return false;
-			}
 
-			if ( empty( $query ) ) {	// Just in case.
+			} elseif ( empty( $query ) ) {	// Just in case.
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1727,13 +1718,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 			}
 
-			if ( function_exists( 'mb_convert_encoding' ) ) {	// Just in case.
-
-				/*
-				 * Use call_user_func_array() to pass $html by reference.
-				 */
-				call_user_func_array( 'mb_convert_encoding', array( &$html, $to_encoding = 'HTML-ENTITIES', $from_encoding = 'UTF-8' ) );
-			}
+			SucomUtil::mb_convert_encoding_utf8_html_entities( $html );
 
 			/*
 			 * U = Invert greediness of quantifiers, so they are NOT greedy by default, but become greedy if followed by ?.
@@ -1983,19 +1968,22 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			return $long_url;
 		}
 
-		public function json_format( array $data, $options = 0, $depth = 32 ) {
+		/*
+		 * Calls wp_json_encode() with JSON_UNESCAPED_SLASHES and JSON_HEX_TAG flags by default.
+		 */
+		public function json_format( array $data, $flags = 0, $depth = 128 ) {
 
-			if ( 0 === $options ) {
+			if ( 0 === $flags ) {
 
-				$options = JSON_UNESCAPED_SLASHES;
+				$flags = JSON_UNESCAPED_SLASHES|JSON_HEX_TAG;
 			}
 
 			if ( $this->is_json_pretty() ) {
 
-				$options = $options|JSON_PRETTY_PRINT;
+				$flags = $flags|JSON_PRETTY_PRINT;
 			}
 
-			return wp_json_encode( $data, $options, $depth );
+			return wp_json_encode( $data, $flags, $depth );
 		}
 
 		/*
@@ -2462,6 +2450,11 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 					$url = self::get_url( $remove_ignored_args = true );	// Uses a local cache.
 
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'self::get_url() returned "' . $url . '"' );
+					}
+
 					$url = apply_filters( 'wpsso_server_request_url', $url );
 				}
 			}
@@ -2913,6 +2906,11 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			} else {	// Example: file/
 
 				$base = self::get_url( $remove_ignored_args = true );	// Uses a local cache.
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'self::get_url() returned "' . $url . '"' );
+				}
 
 				if ( false !== strpos( $base, '?' ) ) {
 

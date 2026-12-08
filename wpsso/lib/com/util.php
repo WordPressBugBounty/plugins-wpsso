@@ -1982,6 +1982,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		 *	get_url()
 		 *	get_use_post_string()
 		 *	insert_html_tag_attributes()
+		 *	mb_convert_encoding_utf8_html_entities
 		 *	mb_convert_encoding_ucs2_utf8()
 		 *	mb_decode_numericentity_utf8()
 		 *	minify_css()
@@ -2434,7 +2435,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		}
 
 		/*
-		 * Get the current $_SERVER[ 'REQUEST_URI' ] URL, optionally with tracking and advertising query args removed.
+		 * Get the current $_SERVER[ 'REQUEST_URI' ] URL and optionally remove tracking query args.
 		 */
 		public static function get_url( $clean_args = true ) {
 
@@ -2449,7 +2450,14 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			$base_url = preg_replace( '/^(.*\/\/[^\/]*).*$/', '$1', get_home_url() );
 
-			$local_cache[ $cache_idx ] = esc_url_raw( $base_url . $_SERVER[ 'REQUEST_URI' ] );
+			/*
+			 * Do not trust 'REQUEST_URI':
+			 *
+			 * rawurldecode() Returns a string in which the sequences with percent (%) signs followed by two hex digits
+			 * have been replaced with literal characters, and wp_strip_all_tags() strips all HTML tags including
+			 * 'script' and 'style' (and their content). 
+			 */
+			$stripped_url = wp_strip_all_tags( rawurldecode( $base_url . $_SERVER[ 'REQUEST_URI' ] ) );
 
 			if ( $clean_args ) {	// Remove tracking and advertising query args.
 
@@ -2461,11 +2469,11 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 					$query_args = array_fill_keys( array_keys( $query_args ), false );	// Set all values to false.
 
-					$local_cache[ $cache_idx ] = add_query_arg( $query_args, $local_cache[ $cache_idx ] );	// Remove keys with false values.
+					$stripped_url = add_query_arg( $query_args, $stripped_url );	// Remove keys with false values.
 				}
 			}
 
-			return $local_cache[ $cache_idx ];
+			return $local_cache[ $cache_idx ] = sanitize_url( $stripped_url );	// Sanitize and save to local cache.
 		}
 
 		public static function get_use_post_string( $use_post ) {
@@ -2494,6 +2502,24 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			}
 
 			return $html;
+		}
+
+		/*
+		 * PHP 8.2 mb_convert_encoding() will no longer return the following non text encodings:
+		 *
+		 * "Base64", "QPrint", "UUencode", "HTML entities", "7 bit" and "8 bit".
+		 */
+		public static function mb_convert_encoding_utf8_html_entities( &$html ) {	// Pass by reference is OK.
+
+			if ( function_exists( 'htmlentities' ) && function_exists( 'mb_encode_numericentity' ) ) {	// Just in case.
+
+				/*
+				 * Use call_user_func_array() to pass $html by reference.
+				 */
+				call_user_func_array( 'htmlentities', array( &$html, ENT_QUOTES, 'UTF-8', $double_encode = false ) );
+
+				call_user_func_array( 'mb_encode_numericentity', array( &$html, [ 0x80, 0x10FFFF, 0, ~0 ], 'UTF-8' ) );
+			}
 		}
 
 		public static function mb_convert_encoding_ucs2_utf8( array $match ) {
