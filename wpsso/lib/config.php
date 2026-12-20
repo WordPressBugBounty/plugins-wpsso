@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			),
 			'plugin' => array(
 				'wpsso' => array(			// Plugin acronym.
-					'version'     => '22.8.3',	// Plugin version.
+					'version'     => '22.9.0',	// Plugin version.
 					'opt_version' => '1050',	// Increment when changing default option values.
 					'short'       => 'WPSSO Core',	// Short plugin name.
 					'name'        => 'WPSSO Core',
@@ -2369,7 +2369,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			 */
 			'um' => array(
 				'min_version' => '7.2.0',	// Released on 2024/09/18.
-				'rec_version' => '7.3.0',	// Released on 2025/10/13.
+				'rec_version' => '7.4.0',	// Released on 2026/12/20.
 				'version_filter' => array(
 					'dev'    => 'Development and Up',
 					'alpha'  => 'Alpha and Up',
@@ -2870,10 +2870,6 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					'seo_title'        => 'SEO Title Tag',
 					'schema_title'     => 'Schema Name',
 					'schema_title_alt' => 'Schema Alternate Name',
-				),
-				'show_options' => array(
-					'basic' => 'Basic Options',
-					'all'   => 'All Options',
 				),
 				'site_option_use' => array(	// Site Use.
 					'default' => 'First Activation',
@@ -5166,10 +5162,10 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			 */
 			$var_const[ 'WPSSO_MENU_ORDER' ]                  = 85;		// Position of the SSO settings menu item.
 			$var_const[ 'WPSSO_TB_NOTICE_MENU_ORDER' ]        = 55;		// Position of the SSO notices toolbar menu item.
-			$var_const[ 'WPSSO_TB_NOTICE_TIME_ERR' ]          = 3000;	// Show notification (-1 don't show, 0 show until clicked, ms to auto-show).
+			$var_const[ 'WPSSO_TB_NOTICE_TIME_ERR' ]          = -1;		// Show notification (-1 don't show, 0 show until clicked, ms to auto-show).
 			$var_const[ 'WPSSO_TB_NOTICE_TIME_WARN' ]         = -1;		// Show notification (-1 don't show, 0 show until clicked, ms to auto-show).
 			$var_const[ 'WPSSO_TB_NOTICE_TIME_INF' ]          = -1;		// Show notification (-1 don't show, 0 show until clicked, ms to auto-show).
-			$var_const[ 'WPSSO_TB_NOTICE_TIME_UPD' ]          = 2000;	// Show notification (-1 don't show, 0 show until clicked, ms to auto-show).
+			$var_const[ 'WPSSO_TB_NOTICE_TIME_UPD' ]          = 1500;	// Show notification (-1 don't show, 0 show until clicked, ms to auto-show).
 			$var_const[ 'WPSSO_TB_LOCALE_MENU_ORDER' ]        = 56;		// Position of the user locale toolbar menu item.
 			$var_const[ 'WPSSO_TB_VALIDATE_MENU_ORDER' ]      = 57;		// Position of the validate menu item.
 			$var_const[ 'WPSSO_TB_VIEW_PROFILE_MENU_ORDER' ]  = 80;		// Position of the view profile menu item.

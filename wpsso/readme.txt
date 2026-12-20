@@ -11,8 +11,8 @@ Contributors: jsmoriss
 Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
-WC Tested Up To: 11.3
-Stable Tag: 22.8.3
+WC Tested Up To: 11.4.1
+Stable Tag: 22.9.0
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,6 +271,22 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.9.0 (2026/12/20)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* Updated default notification timeouts (show update notices for 1.5s; do not show other notifications automatically).
+	* Removed the "Basic Options" and "All Options" toggle on setting pages. 
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Replaced jQuery `.change()` by `.trigger( 'change' )`.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.8.3 (2026/12/08)**
 
 * **New Features**
@@ -290,6 +306,10 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.9.0 =
+
+(2026/12/20) Updated default notification timeouts. Removed the "Basic Options" and "All Options" toggle on setting pages. 
 
 = 22.8.3 =
 

@@ -448,7 +448,7 @@ function sucomPlaceholderDep( container_id, container_dep_id ) {
 
 	if ( '' === dep_val ) dep_val = dep_el.attr( 'placeholder' );
 
-	el.attr( 'placeholder', dep_val ).change();	// Trigger a change event.
+	el.attr( 'placeholder', dep_val ).trigger( 'change' );	// Trigger a change event.
 }
 
 /*
@@ -457,8 +457,8 @@ function sucomPlaceholderDep( container_id, container_dep_id ) {
 function sucomColorChanged( e, ui ) {
 
 	var el    = jQuery( this );
-	var name  = el.attr( 'name' );
-	var value = ui.color.toString();
+	//var name  = el.attr( 'name' );
+	//var value = ui.color.toString();
 
 	sucomMarkChanged( e, el )
 }
