@@ -64,9 +64,9 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			if ( $is_admin ) {
 
 				/*
-				 * Hook a minimum number of admin actions to maximize performance. The taxonomy and tag_ID
-				 * arguments are always present when we're editing a category and/or tag page, so return
-				 * immediately if they're not present.
+				 * Setup the taxonomy term editing page hooks. The 'query_tax_slug' property value is required for
+				 * all hooks. The taxonomy and tag_ID arguments are always present when we're editing a category
+				 * and/or tag page, so return immediately if they're not present.
 				 */
 				if ( ( $this->query_tax_slug = SucomUtil::get_request_value( 'taxonomy' ) ) === '' ) {	// Uses sanitize_text_field.
 
@@ -317,6 +317,10 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			/*
 			 * Use $term_id and $filter_opts to create the cache ID string, but do not add $merge_defs.
+			 *
+			 * Add `$tax_slug = SucomUtilWP::get_term_object( $term_id, '', 'taxonomy' )` if we choose to add the
+			 * taxonomy slug to the $cache_id value. This should not be necessary as term IDs are unique since
+			 * WordPress 4.3.
 			 */
 			$cache_id = SucomUtil::get_assoc_salt( array( 'id' => $term_id, 'filter' => $filter_opts ) );
 
@@ -485,9 +489,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$user_id = get_current_user_id();
-
-					$this->p->debug->log( 'exiting early: user id ' . $user_id . ' cannot edit term id ' . $term_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit term id ' .  $term_id );
 				}
 
 				return;
@@ -496,9 +498,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			$this->md_cache_disable();	// Disable the local cache.
 
 			$term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
-
-			$mod = isset( $term_obj->taxonomy ) ? $this->get_mod( $term_id, $term_obj->taxonomy ) : $mod = $this->get_mod( $term_id );
-
+			$mod      = isset( $term_obj->taxonomy ) ? $this->get_mod( $term_id, $term_obj->taxonomy ) : $this->get_mod( $term_id );
 			$md_opts  = $this->get_submit_opts( $mod );	// Merge previous + submitted options and then sanitize.
 
 			$this->md_cache_enable();	// Re-enable the local cache.
@@ -533,7 +533,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		 */
 		public static function get_public_ids( array $terms_args = array() ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -541,12 +541,9 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			}
 
 			$mtime_start = microtime( $get_float = true );
-
-			$tax_names = empty( $terms_args[ 'taxonomy' ] ) ? SucomUtilWP::get_taxonomies( $output = 'names' ) : array( $terms_args[ 'taxonomy' ] );
-
-			$terms_args = array_merge( $terms_args, array( 'fields' => 'ids' ) );
-
-			$public_ids = array();
+			$tax_names   = empty( $terms_args[ 'taxonomy' ] ) ? SucomUtilWP::get_taxonomies( $output = 'names' ) : array( $terms_args[ 'taxonomy' ] );
+			$terms_args  = array_merge( $terms_args, array( 'fields' => 'ids' ) );
+			$public_ids  = array();
 
 			foreach ( $tax_names as $name ) {
 
@@ -794,7 +791,6 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			}
 
 			$term_id = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
-			$tax_obj = get_taxonomy( $tax_slug );
 
 			if ( empty( $this->p->options[ 'plugin_add_to_tax_' . $tax_slug ] ) ) {
 
@@ -804,15 +800,12 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 				}
 
 				return;
-			}
 
-			$capability = $tax_obj->cap->edit_terms;
-
-			if ( ! current_user_can( $capability, $term_id ) ) {
+			} elseif ( ! $this->user_can_edit( $term_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for term id ' . $term_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit term id ' .  $term_id );
 				}
 
 				return;
@@ -840,15 +833,23 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 		public function show_metaboxes( $term_obj, $tax_slug ) {
 
-			$term_id    = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
-			$tax_obj    = get_taxonomy( $tax_slug );
-			$capability = $tax_obj->cap->edit_terms;
+			$term_id = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
 
 			if ( empty( $this->p->options[ 'plugin_add_to_tax_' . $tax_slug ] ) ) {
 
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: cannot add metabox to taxonomy "' . $tax_slug . '"' );
+				}
+
 				return;
 
-			} elseif ( ! current_user_can( $capability, $term_id ) ) {
+			} elseif ( ! $this->user_can_edit( $term_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit term id ' .  $term_id );
+				}
 
 				return;
 			}
@@ -945,14 +946,60 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		 * Check user capability for the term id.
 		 *
 		 * Use $term_tax_id = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoTerm->save_options().
 		 */
 		public function user_can_edit( $term_id, $term_tax_id = false ) {
 
-			$term_obj   = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
-			$tax_obj    = get_taxonomy( $term_obj->taxonomy );
-			$capability = $tax_obj->cap->edit_terms;
+			if ( empty( $term_tax_id ) && empty( $term_id ) ) {
 
-			if ( ! current_user_can( $capability, $term_id ) ) {
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: empty term taxonomy id iand term id provided.' );
+				}
+
+				return false;
+
+			/*
+			 * Prefer the $term_tax_id, if one is given.
+			 */
+			} elseif ( $term_tax_id && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no term object for term taxonomy id ' . $term_tax_id );
+				}
+
+				return false;
+
+			} elseif ( $term_id && ! $term_obj = SucomUtilWP::get_term_object( $term_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no term object for term id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( ! $tax_obj = get_taxonomy( $term_obj->taxonomy ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no taxonomy object for term id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( ! isset( $tax_obj->cap->edit_terms ) || ! $capability = $tax_obj->cap->edit_terms ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no edit terms capability for term id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( ! current_user_can( $capability, $term_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -970,11 +1017,16 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 				return false;
 			}
 
+			if ( $this->p->debug->enabled ) {
+
+				$this->p->debug->log( 'current user can edit term id ' . $term_id );
+			}
+
 			return true;
 		}
 
 		/*
-		 * If $meta_key is en empty string, retrieves all metadata for the specified object ID.
+		 * If $meta_key is an empty string, retrieves all metadata for the specified object ID.
 		 *
 		 * See https://developer.wordpress.org/reference/functions/get_metadata/.
 		 */

@@ -12,7 +12,7 @@ Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
 WC Tested Up To: 11.4.1
-Stable Tag: 22.9.0
+Stable Tag: 22.10.1
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,6 +271,51 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.2-dev.1 (2026/12/22)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Deprecated the 'WPSSO_PREF_NAME' constant.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
+**Version 22.10.1 (2026/12/22)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* Updated instantiation syntax for PHP 7/8+.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Updated 'wpsso_canonical_url' filter arguments to include `$md_key` and `$is_custom`.
+	* Refactored the `WpssoPost->user_can_edit()` and `WpssoTerm->user_can_edit()` methods to replace `current_user_can()`.
+	* Deprecated jQuery `sucomViewUnhideRows()` function.
+	* Deprecated `SucomForm->get_tr_hide()` method.
+	* Deprecated `SucomForm->get_tr_hide_img_dim()` method.
+	* Deprecated `SucomForm->get_tr_hide_prefix()` method.
+	* Deprecated `SucomForm->get_tr_hide_vid_dim()` method.
+	* Deprecated `SucomForm->get_css_class_hide()` method.
+	* Deprecated `SucomForm->get_css_class_hide_img_dim()` method.
+	* Deprecated `SucomForm->get_css_class_hide_prefix()` method.
+	* Deprecated `SucomForm->get_css_class_hide_vid_dim()` method.
+	* Deprecated `WpssoUser::is_show_all()` method.
+	* Deprecated `WpssoUser::get_show_val()` method.
+	* Deprecated `WpssoUser::show_opts()` method.
+	* Deprecated `WpssoUser::get_pref()` method.
+	* Deprecated `WpssoUser::save_pref()` method.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.9.0 (2026/12/20)**
 
 * **New Features**
@@ -306,6 +351,14 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.10.2-dev.1 =
+
+(2026/12/22) None.
+
+= 22.10.1 =
+
+(2026/12/22) Updated instantiation syntax for PHP 7/8+.
 
 = 22.9.0 =
 

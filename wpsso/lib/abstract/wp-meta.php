@@ -239,7 +239,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		 */
 		public static function get_mod_home() {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -556,8 +556,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					 * See https://schema.org/citation.
 					 *
 					 * There is very little information available from Google about the expected JSON markup structure
-					 * for citations - the only information available is from the the Google's Dataset type
-					 * documentation.
+					 * for citations - the only information available is from the Google's Dataset type documentation.
 					 *
 					 * See https://developers.google.com/search/docs/appearance/structured-data/dataset.
 					 */
@@ -2487,7 +2486,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		 */
 		static public function get_column_meta_query_og_type( $og_type = 'product', $schema_lang = null ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2574,7 +2573,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		 */
 		static public function get_column_meta_query_exclude() {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3616,7 +3615,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		 * Always call this method as static::get_meta(), and not self::get_meta(), to execute the method via the child
 		 * class instead of the parent class. This method can also be called via $mod[ 'obj' ]::get_meta().
 		 *
-		 * If $meta_key is en empty string, retrieves all metadata for the specified object ID.
+		 * If $meta_key is an empty string, retrieves all metadata for the specified object ID.
 		 *
 		 * See https://developer.wordpress.org/reference/functions/get_metadata/.
 		 */
@@ -3760,7 +3759,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 
 		protected static function must_be_extended( $method, $ret_val = null ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 

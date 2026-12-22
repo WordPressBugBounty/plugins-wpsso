@@ -24,8 +24,6 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 	class WpssoUser extends WpssoAbstractWpMeta {
 
-		private static $cache_user_prefs = array();	// Used by get_pref() and save_pref().
-
 		public function __construct( &$plugin ) {
 
 			$this->p =& $plugin;
@@ -489,16 +487,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 				return;
 
-			/*
-			 * Check user capability for the user id.
-			 */
 			} elseif ( ! $this->user_can_edit( $user_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$user_id = get_current_user_id();
-
-					$this->p->debug->log( 'exiting early: user id ' . $user_id . ' cannot edit use id ' . $user_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit user id ' . $user_id );
 				}
 
 				return;
@@ -542,7 +535,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public static function get_public_ids( array $users_args = array() ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$mtime_start = microtime( $get_float = true );
 
@@ -818,15 +811,12 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				}
 
 				return;
-			}
 
-			$capability = 'edit_user';
-
-			if ( ! current_user_can( $capability, $user_id ) ) {
+			} elseif ( ! $this->user_can_edit( $user_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for user id ' . $user_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit user id ' . $user_id );
 				}
 
 				return;
@@ -861,18 +851,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			if ( ! isset( $user_obj->ID ) ) {	// Just in case.
 
-				/*
-				 * This is a filter, so return the filter value unchanged.
-				 */
-				return $show_password_fields;
-			}
+				return $show_password_fields;	// This is a filter, so return the filter value unchanged.
 
-			if ( ! current_user_can( 'edit_user', $user_obj->ID ) ) {	// Just in case.
+			} elseif ( ! $this->user_can_edit( $user_obj->ID ) ) {
 
-				/*
-				 * This is a filter, so return the filter value unchanged.
-				 */
-				return $show_password_fields;
+				return $show_password_fields;	// This is a filter, so return the filter value unchanged.
 			}
 
 			$this->show_about_section( $user_obj->ID );	// Echo the additional input fields.
@@ -926,17 +909,15 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 		public function show_metaboxes( $user_obj ) {
 
-			if ( ! isset( $user_obj->ID ) ) {	// Just in case.
+			if ( ! isset( $user_obj->ID ) ) {
 
 				return;
-			}
 
-			if ( empty( $this->p->options[ 'plugin_add_to_user_page' ] ) ) {
+			} elseif ( empty( $this->p->options[ 'plugin_add_to_user_page' ] ) ) {
 
 				return;
-			}
 
-			if ( ! current_user_can( 'edit_user', $user_obj->ID ) ) {	// Just in case.
+			} elseif ( ! $this->user_can_edit( $user_obj->ID ) ) {
 
 				return;
 			}
@@ -1035,13 +1016,16 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function save_about_section( $user_id ) {
 
-			static $do_once = array();	// Just in case - prevent recursion.
+			static $do_once = array();	// Just in case - prevent recursion or saving more than once.
 
-			if ( isset( $do_once[ $user_id ] ) ) return;	// Stop here.
+			if ( isset( $do_once[ $user_id ] ) ) {
+			
+				return;
+			}
 
 			$do_once[ $user_id ] = true;
 
-			if ( ! current_user_can( 'edit_user', $user_id ) ) {
+			if ( ! $this->user_can_edit( $user_id ) ) {
 
 				return;
 			}
@@ -1070,13 +1054,16 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 		public function sanitize_submit_cm( $user_id ) {
 
-			static $do_once = array();	// Just in case - prevent recursion.
+			static $do_once = array();	// Just in case - prevent recursion or saving more than once.
 
-			if ( isset( $do_once[ $user_id ] ) ) return;	// Stop here.
+			if ( isset( $do_once[ $user_id ] ) ) {
+
+				return;
+			}
 
 			$do_once[ $user_id ] = true;
 
-			if ( ! current_user_can( 'edit_user', $user_id ) ) {
+			if ( ! $this->user_can_edit( $user_id ) ) {
 
 				return;
 			}
@@ -1145,29 +1132,32 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$contact_methods = WpssoUser::get_user_id_contact_methods( $user_id );
 
-			foreach ( $contact_methods as $cm_id => $cm_label ) {
+			if ( is_array( $contact_methods ) ) {
 
-				$url = $this->get_author_meta( $user_id, $cm_id );
-
-				if ( empty( $url ) ) {
-
-					continue;
-
-				} elseif ( $cm_id === $this->p->options[ 'plugin_cm_twitter_name' ] ) {	// Convert twitter name to url.
-
-					$url = 'https://twitter.com/' . SucomUtil::sanitize_twitter_name( $url, $add_at = false );
-				}
-
-				if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) {	// Just in case.
-
-					if ( $this->p->debug->enabled ) {
-
-						$this->p->debug->log( 'skipping ' . $cm_id . ': url "' . $url . '" is invalid' );
+				foreach ( $contact_methods as $cm_id => $cm_label ) {
+	
+					$url = $this->get_author_meta( $user_id, $cm_id );
+	
+					if ( empty( $url ) ) {
+	
+						continue;
+	
+					} elseif ( $cm_id === $this->p->options[ 'plugin_cm_twitter_name' ] ) {	// Convert twitter name to url.
+	
+						$url = 'https://twitter.com/' . SucomUtil::sanitize_twitter_name( $url, $add_at = false );
 					}
-
-				} else $user_sameas[] = $url;
+	
+					if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) {	// Just in case.
+	
+						if ( $this->p->debug->enabled ) {
+	
+							$this->p->debug->log( 'skipping ' . $cm_id . ': url "' . $url . '" is invalid' );
+						}
+	
+					} else $user_sameas[] = $url;
+				}
 			}
-
+	
 			return $user_sameas;
 		}
 
@@ -1178,7 +1168,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_obj = get_user_by( 'ID', $user_id );
 
-			return wp_get_user_contact_methods( $user_obj );
+			if ( $user_obj instanceof WP_User ) {	// Just in case.
+
+				return wp_get_user_contact_methods( $user_obj );
+
+			} else return array();
 		}
 
 		/*
@@ -1225,7 +1219,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 				if ( $mod[ 'comment_author_name' ] ) {
 
-					$author_id = $mod[ 'comment_author_name' ];
+					$author_name = $mod[ 'comment_author_name' ];
 				}
 
 			} elseif ( $author_id = self::get_author_id( $mod ) ) {
@@ -1312,9 +1306,9 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 						$author_meta = array();
 
-						foreach ( $this->get_user_about_meta_keys( 'award' ) as $meta_key ) {
+						foreach ( $this->get_user_about_meta_keys( 'award' ) as $award_key ) {
 
-							$val = self::get_meta( $user_id, $meta_key, $single = true );
+							$val = self::get_meta( $user_id, $award_key, $single = true );
 
 							if ( SucomUtil::is_valid_option_value( $val ) ) {
 
@@ -1524,11 +1518,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				if ( false === $user_id ) {
 
 					$users_args = array(
-						'role'     => 'contributor',	// Contributors can delete_posts, edit_posts, read.
-						'order'    => 'DESC',		// Newest user first.
-						'orderby'  => 'ID',
-						'meta_key' => $meta_key,	// The meta_key in the wp_usermeta table.
-						'fields'   => array(		// Save memory and only return only specific fields.
+						'role__not_in' => 'subscriber',	// Include all roles except subscribers.
+						'order'        => 'DESC',	// Newest user first.
+						'orderby'      => 'ID',
+						'meta_key'     => $meta_key,	// The meta_key in the wp_usermeta table.
+						'fields'       => array(	// Save memory and only return only specific fields.
 							'ID',
 						),
 					);
@@ -1568,112 +1562,6 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			$md        = get_metadata( 'user', $user_id, $md_key, $single = true );
 
 			return is_array( $md ) && in_array( $metabox_id, $md ) ? true : false;
-		}
-
-		public static function is_show_all( $user_id = false ) {
-
-			return self::show_opts( 'all', $user_id );
-		}
-
-		public static function get_show_val( $user_id = false ) {
-
-			return self::show_opts( false, $user_id );
-		}
-
-		/*
-		 * Returns the value for show_opts, or return true/false if a value to compare is provided.
-		 */
-		public static function show_opts( $compare = false, $user_id = false ) {
-
-			$user_id = empty( $user_id ) ? get_current_user_id() : $user_id;
-
-			$show_opts = self::get_pref( 'show_opts' );
-
-			if ( $compare ) {
-
-				return $compare === $show_opts ? true : false;
-			}
-
-			return $show_opts;
-		}
-
-		public static function get_pref( $pref_key = false, $user_id = false ) {
-
-			$user_id = empty( $user_id ) ? get_current_user_id() : $user_id;
-
-			if ( ! isset( self::$cache_user_prefs[ $user_id ][ 'prefs_filtered' ] ) || ! self::$cache_user_prefs[ $user_id ][ 'prefs_filtered' ] ) {
-
-				$wpsso =& Wpsso::get_instance();
-
-				self::$cache_user_prefs[ $user_id ] = self::get_meta( $user_id, WPSSO_PREF_NAME, $single = true );
-
-				if ( ! is_array( self::$cache_user_prefs[ $user_id ] ) ) {
-
-					self::$cache_user_prefs[ $user_id ] = array();
-				}
-
-				self::$cache_user_prefs[ $user_id ][ 'prefs_filtered' ] = true;	// Set before calling filter to prevent recursion.
-
-				self::$cache_user_prefs[ $user_id ] = apply_filters( 'wpsso_get_user_pref', self::$cache_user_prefs[ $user_id ], $user_id );
-
-				if ( ! isset( self::$cache_user_prefs[ $user_id ][ 'show_opts' ] ) ) {
-
-					self::$cache_user_prefs[ $user_id ][ 'show_opts' ] = $wpsso->options[ 'plugin_show_opts' ];
-				}
-
-				if ( $wpsso->debug->enabled ) {
-
-					$wpsso->debug->log_arr( 'cache_user_prefs', self::$cache_user_prefs[ $user_id ] );
-				}
-			}
-
-			if ( false !== $pref_key ) {
-
-				if ( isset( self::$cache_user_prefs[ $user_id ][ $pref_key ] ) ) {
-
-					return self::$cache_user_prefs[ $user_id ][ $pref_key ];
-				}
-
-				return false;
-
-			}
-
-			return self::$cache_user_prefs[ $user_id ];
-		}
-
-		public static function save_pref( $user_prefs, $user_id = false ) {
-
-			$user_id = empty( $user_id ) ? get_current_user_id() : $user_id;
-
-			if ( ! current_user_can( 'edit_user', $user_id ) ) {
-
-				return false;
-			}
-
-			if ( ! is_array( $user_prefs ) || empty( $user_prefs ) ) {
-
-				return false;
-			}
-
-			$old_prefs = self::get_pref( false, $user_id );	// get all prefs for user
-
-			$new_prefs = array_merge( $old_prefs, $user_prefs );
-
-			/*
-			 * Don't bother saving unless we have to.
-			 */
-			if ( $old_prefs !== $new_prefs ) {
-
-				self::$cache_user_prefs[ $user_id ] = $new_prefs;	// update the pref cache
-
-				unset( $new_prefs[ 'prefs_filtered' ] );
-
-				self::update_meta( $user_id, WPSSO_PREF_NAME, $new_prefs );
-
-				return true;
-			}
-
-			return false;
 		}
 
 		/*
@@ -1736,12 +1624,23 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 * Check user capability for the user id.
 		 *
 		 * Use $rel = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoUser->save_options().
 		 */
 		public function user_can_edit( $user_id, $rel = false ) {
 
 			$capability = 'edit_user';
 
-			if ( ! current_user_can( $capability, $user_id ) ) {
+			if ( empty( $user_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: empty user id provided.' );
+				}
+
+				return false;
+
+			} elseif ( ! current_user_can( $capability, $user_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -2003,7 +1902,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$blog_id = get_current_blog_id();
 
-			while ( $users_ids = SucomUtilWP::get_users_ids( $blog_id, $role = '', $limit = 1000 ) ) {	// Get a maximum of 1000 user ids at a time.
+			/*
+			 * Get a maximum of 1000 user ids at a time.
+			 *
+			 * When using the $limit argument, you must keep calling get_users_ids() until it returns false.
+			 * SucomUtilWP::get_users_ids() sets a static $offset value at 0 when $limit is provided, and increments
+			 * $offset by $limit for every call (so $offset will be 0, 1000, 2000, etc).
+			 */
+			while ( $users_ids = SucomUtilWP::get_users_ids( $blog_id, $role = 'person', $limit = 1000 ) ) {
 
 				foreach ( $users_ids as $id ) {
 
@@ -2034,11 +1940,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_obj = get_user_by( 'ID', $user_id );
 
-			if ( ! in_array( $role, $user_obj->roles ) ) {
+			if ( $user_obj instanceof WP_User ) {	// Just in case.
 
-				$user_obj->add_role( $role );	// Method does not return anything - assume it worked.
+				if ( ! in_array( $role, $user_obj->roles ) ) {
 
-				return 1;
+					$user_obj->add_role( $role );	// Method does not return anything - assume it worked.
+
+					return 1;
+				}
 			}
 
 			return 0;
@@ -2048,11 +1957,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_obj = get_user_by( 'ID', $user_id );
 
-			if ( in_array( $role, $user_obj->roles ) ) {
+			if ( $user_obj instanceof WP_User ) {	// Just in case.
+			
+				if ( in_array( $role, $user_obj->roles ) ) {
 
-				$user_obj->remove_role( $role );	// Method does not return anything - assume it worked.
+					$user_obj->remove_role( $role );	// Method does not return anything - assume it worked.
 
-				return 1;
+					return 1;
+				}
 			}
 
 			return 0;
@@ -2060,7 +1972,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 		public static function get_persons_names( $add_none = true, $roles_id = 'person' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$users = array();
 
@@ -2114,7 +2026,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		}
 
 		/*
-		 * If $meta_key is en empty string, retrieves all metadata for the specified object ID.
+		 * If $meta_key is an empty string, retrieves all metadata for the specified object ID.
 		 *
 		 * See https://developer.wordpress.org/reference/functions/get_metadata/.
 		 */

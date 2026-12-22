@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			),
 			'plugin' => array(
 				'wpsso' => array(			// Plugin acronym.
-					'version'     => '22.9.0',	// Plugin version.
+					'version'     => '22.10.1',	// Plugin version.
 					'opt_version' => '1050',	// Increment when changing default option values.
 					'short'       => 'WPSSO Core',	// Short plugin name.
 					'name'        => 'WPSSO Core',
@@ -1765,7 +1765,6 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					 *
 					 * Advanced Settings > Interface.
 					 */
-					'plugin_show_opts'                     => 'basic',	// Options to Show by Default.
 					'plugin_og_types_select_format'        => 'name',	// Open Graph Type Select Format.
 					'plugin_schema_types_select_format'    => 'name',	// Schema Type Select Format.
 					'plugin_add_toolbar_validate'          => 1,		// Show Validators Toolbar Menu.
@@ -2369,7 +2368,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			 */
 			'um' => array(
 				'min_version' => '7.2.0',	// Released on 2024/09/18.
-				'rec_version' => '7.4.0',	// Released on 2026/12/20.
+				'rec_version' => '7.5.0',	// Released on 2026/12/21.
 				'version_filter' => array(
 					'dev'    => 'Development and Up',
 					'alpha'  => 'Alpha and Up',
@@ -2838,7 +2837,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					6000 => 'Auto Show for 6s',
 					7000 => 'Auto Show for 7s',
 					8000 => 'Auto Show for 8s',
-					5000 => 'Auto Show for 9s',
+					9000 => 'Auto Show for 9s',
 				),
 				'qualifiers' => array(
 					'(default)',
@@ -3485,7 +3484,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 				 *
 				 * Used by WpssoSchema->filter_sanitize_md_options().
 				 *
-				 * Not supposed by Google:
+				 * Not supported by Google:
 				 *
 				 *	https://schema.org/WearableSizeSystemContinental
 				 *	https://schema.org/WearableSizeSystemEN13402
@@ -3789,7 +3788,6 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 						'business:contact_data:postal_code'    => '',
 						'business:contact_data:country_name'   => '',
 						'business:contact_data:email'          => '',
-						'business:contact_data:phone_number'   => '',
 						'business:contact_data:phone_number'   => '',
 						'business:contact_data:website'        => '',
 						'business:hours:day'                   => '',
@@ -4394,8 +4392,8 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 								'service.period'                  => 'https://schema.org/ServicePeriod',
 								'shipping.conditions'             => 'https://schema.org/ShippingConditions',
 								'shipping.delivery.time'          => 'https://schema.org/ShippingDeliveryTime',
-								'Shipping.rate.settings'          => 'https://schema.org/ShippingRateSettings',
-								'Shipping.service'                => 'https://schema.org/ShippingService',
+								'shipping.rate.settings'          => 'https://schema.org/ShippingRateSettings',
+								'shipping.service'                => 'https://schema.org/ShippingService',
 								'structured.value'                => 'https://schema.org/StructuredValue',
 								'type.and.quantity.node'          => 'https://schema.org/TypeAndQuantityNode',
 								'warranty.promise'                => 'https://schema.org/WarrantyPromise',
@@ -4520,7 +4518,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 								'bus.station'             => 'https://schema.org/BusStation',
 								'bus.stop'                => 'https://schema.org/BusStop',
 								'campground'              => 'https://schema.org/Campground',
-								'cemetary'                => 'https://schema.org/Cemetery',
+								'cemetery'                => 'https://schema.org/Cemetery',
 								'civic.structure'         => 'https://schema.org/CivicStructure',
 								'crematorium'             => 'https://schema.org/Crematorium',
 								'educational.organization' => array(

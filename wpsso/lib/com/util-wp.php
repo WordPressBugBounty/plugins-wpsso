@@ -15,7 +15,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 	require_once dirname( __FILE__ ) . '/util.php';
 }
 
-If ( ! class_exists( 'SucomUtilWP' ) ) {
+if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 	class SucomUtilWP extends SucomUtil {
 
@@ -588,7 +588,10 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 
 				return $local_cache[ $term_id ][ $tax_slug ];
 
-			} elseif ( ! isset( $local_cache[ $term_id ] ) ) $local_cache[ $term_id ] = array();
+			} elseif ( ! isset( $local_cache[ $term_id ] ) ) {
+			
+				$local_cache[ $term_id ] = array();
+			}
 
 			$term_obj = get_term_by( 'id', $term_id, $tax_slug, OBJECT, 'raw' );
 
@@ -1376,7 +1379,7 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 		}
 
 		/*
-		 * If using the $limit argument, you must keep calling get_users_ids() until it returns false.
+		 * When using the $limit argument, you must keep calling get_users_ids() until it returns false.
 		 *
 		 * See WpssoRegister->uninstall_plugin().
 		 * See WpssoUser->remove_person_role().
@@ -1515,7 +1518,7 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 
 					/*
 					 * The union operator (+) gives priority to values in the first array, while
-					 * array_replace() gives priority to values in the the second array.
+					 * array_replace() gives priority to values in the second array.
 					 */
 					$users_names = $users_names + $role_users;	// Maintains numeric index.
 				}
@@ -1552,7 +1555,7 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 
 				/*
 				 * The union operator (+) gives priority to values in the first array, while array_replace() gives
-				 * priority to values in the the second array.
+				 * priority to values in the second array.
 				 */
 				$user_select = array( 'none' => 'none' ) + $user_select;	// Maintains numeric index.
 			}

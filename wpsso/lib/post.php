@@ -682,7 +682,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 					$md_opts = apply_filters( $filter_name, $md_opts, $post_id, $mod );
 
-					$filter_name = 'wpsso_sanitize_md_options';;
+					$filter_name = 'wpsso_sanitize_md_options';
 
 					if ( $this->p->debug->enabled ) {
 
@@ -690,7 +690,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 					}
 
 					$md_opts = apply_filters( $filter_name, $md_opts, $mod );
-			
+
 					if ( $this->p->debug->enabled ) {
 
 						$this->p->debug->log_arr( 'md_opts', $md_opts );
@@ -770,9 +770,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$user_id = get_current_user_id();
-
-					$this->p->debug->log( 'exiting early: user id ' . $user_id . ' cannot edit post id ' . $post_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit post id ' . $post_id );
 				}
 
 				return;
@@ -837,7 +835,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 */
 		public static function get_public_ids( array $posts_args = array() ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			/*
 			 * The WPML integration module returns true so WPML can filter posts for the current language.
@@ -1285,9 +1283,8 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				}
 
 				return;	// Stop here.
-			}
 
-			if ( empty( $post_obj->post_type ) || SucomUtilWP::is_post_type_public( $post_obj->post_type ) ) {
+			} elseif ( empty( $post_obj->post_type ) || ! SucomUtilWP::is_post_type_public( $post_obj->post_type ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1655,15 +1652,12 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				}
 
 				return;
-			}
 
-			$capability = 'page' === $post_type ? 'edit_page' : 'edit_post';
-
-			if ( ! current_user_can( $capability, $post_id ) ) {
+			} elseif ( ! $this->user_can_edit( $post_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for post id ' . $post_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit post id ' . $post_id );
 				}
 
 				return;
@@ -1698,7 +1692,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				return;
 			}
 
-			$post_obj = $this->die_or_get_ajax_post_obj();
+			$post_obj = $this->ajax_get_post_obj_or_die();	// die( -1 ) on error.
 
 			require_once ABSPATH . WPINC . '/class-wp-admin-bar.php';
 
@@ -1783,7 +1777,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				return;
 			}
 
-			$post_obj = $this->die_or_get_ajax_post_obj();
+			$post_obj = $this->ajax_get_post_obj_or_die();	// die( -1 ) on error.
 
 			if ( ! empty( $this->p->options[ 'plugin_add_to_' . $post_obj->post_type ] ) ) {
 
@@ -1808,11 +1802,11 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			die( $metabox_html );
 		}
 
-		private function die_or_get_ajax_post_obj() {
+		private function ajax_get_post_obj_or_die() {
 
 			$error_msg = '';
 
-			if ( SucomUtil::get_const( 'DOING_AUTOSAVE' ) ) {
+			if ( SucomUtil::get_const( 'DOING_AUTOSAVE' ) ) {	// Ignore auto-saves.
 
 				die( -1 );
 
@@ -1837,14 +1831,9 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				$error_msg = sprintf( __( 'post id %s invalid for metadata', 'wpsso' ), $post_id );
 
-			/*
-			 * Check user capability for the post id.
-			 */
 			} elseif ( ! $this->user_can_edit( $post_id ) ) {
 
-				$user_id = get_current_user_id();
-
-				$error_msg = sprintf( __( 'user id %s cannot edit post id %s', 'wpsso' ), $user_id, $post_id );
+				$error_msg = sprintf( __( 'user id %s cannot edit post id %s', 'wpsso' ), get_current_user_id(), $post_id );
 			}
 
 			if ( $error_msg ) {
@@ -2071,15 +2060,51 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 * Check user capability for the post id.
 		 *
 		 * Use $rel = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoPost->save_options().
+		 * Called by WpssoPost->ajax_get_post_obj_or_die().
 		 */
 		public function user_can_edit( $post_id, $rel = false ) {
 
-			if ( ! $post_type = SucomUtil::get_request_value( 'post_type', 'POST' ) ) {	// Uses sanitize_text_field.
+			if ( empty( $post_id ) ) {
 
-				$post_type = 'post';
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: empty post id provided.' );
+				}
+
+				return false;
+
+			} elseif ( ! $post_type = get_post_type( $post_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no post type for post id ' . $post_id );
+				}
+
+				return false;
 			}
 
-			$capability = 'page' === $post_type ? 'edit_page' : 'edit_post';
+			switch ( $post_type ) {
+
+				case 'page':
+				case 'post':
+
+					$capability = 'edit_' . $post_type;	// Use default singular capability name.
+
+					break;
+
+				case 'product':		// WooCommerce post type.
+				case 'shop_order':	// WooCommerce post type.
+
+					$capability = 'edit_' . $post_type . 's';	// Use plural capability name.
+
+					break;
+
+				default:
+
+					$capability = 'edit_post';
+			}
 
 			if ( ! current_user_can( $capability, $post_id ) ) {
 
@@ -2097,6 +2122,11 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				}
 
 				return false;
+			}
+
+			if ( $this->p->debug->enabled ) {
+
+				$this->p->debug->log( 'current user can edit post id ' . $post_id );
 			}
 
 			return true;
@@ -2884,7 +2914,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		}
 
 		/*
-		 * If $meta_key is en empty string, retrieves all metadata for the specified object ID.
+		 * If $meta_key is an empty string, retrieves all metadata for the specified object ID.
 		 *
 		 * Use get_metadata() instead of get_post_meta() as the WordPress get_post_meta() function does not check
 		 * wp_is_post_revision(), so it retrieves the revision metadata instead of the post metadata.
@@ -2898,7 +2928,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 		public static function update_meta( $post_id, $meta_key, $value ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
