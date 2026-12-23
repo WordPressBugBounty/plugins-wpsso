@@ -12,7 +12,7 @@ Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
 WC Tested Up To: 11.4.1
-Stable Tag: 22.10.1
+Stable Tag: 22.10.2
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -251,7 +251,7 @@ WPSSO Core and its add-ons can also run in combination with other SEO plugins to
 
 Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
-* {major} = Major structural code changes and/or incompatible API changes (ie. breaking changes).hanges).
+* {major} = Major structural code changes and/or incompatible API changes (ie. breaking changes).
 * {minor} = New functionality was added or improved in a backwards-compatible manner.
 * {bugfix} = Backwards-compatible bug fixes or small improvements.
 * {stage}.{level} = Pre-production release: dev &lt; a (alpha) &lt; b (beta) &lt; rc (release candidate).
@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.2-dev.1 (2026/12/22)**
+**Version 22.10.2 (2026/12/23)**
 
 * **New Features**
 	* None.
@@ -280,6 +280,25 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Bugfixes**
 	* None.
 * **Developer Notes**
+	* Added checks for empty IDs when getting options:
+		* `WpssoComment->get_options()`
+		* `WpssoPost->get_options()`
+		* `WpssoTerm->get_options()`
+		* `WpssoUser->get_options()`
+	* Added URL sanitation when returning URLs in the `WpssoUtil` class:
+		* `WpssoUtil->get_canonical_url()`
+		* `WpssoUtil->get_oembed_url()`
+		* `WpssoUtil->get_redirect_url()`
+		* `WpssoUtil->get_sharing_url()`
+	* Added checks for empty IDs when checking capabilities and replaced calls to `current_user_can()` by `$this->user_can_edit()`.
+		* `WpssoComment->user_can_edit()`
+		* `WpssoPost->user_can_edit()`
+		* `WpssoTerm->user_can_edit()`
+		* `WpssoUser->user_can_edit()`
+	* Added checks for WooCommerce 'edit_products' and 'edit_shop_orders' capabilities in `WpssoPost->user_can_edit()`.
+	* Added empty ID and nonce checks to `WpssoUser->save_about_section()`.
+	* Improved performance of `WpssoUser->add_person_view()`.
+	* Refactored `WpssoUsersAddPerson->add_person()` error checks and notices.
 	* Deprecated the 'WPSSO_PREF_NAME' constant.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
@@ -321,8 +340,8 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **New Features**
 	* None.
 * **Improvements**
-	* Updated default notification timeouts (show update notices for 1.5s; do not show other notifications automatically).
 	* Removed the "Basic Options" and "All Options" toggle on setting pages. 
+	* Updated default notification timeouts (show update notices for 1.5s; do not show other notifications automatically).
 * **Bugfixes**
 	* None.
 * **Developer Notes**
@@ -352,17 +371,17 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.10.2-dev.1 =
+= 22.10.2 =
 
-(2026/12/22) None.
+(2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class. Added checks for empty IDs when checking capabilities.
 
 = 22.10.1 =
 
-(2026/12/22) Updated instantiation syntax for PHP 7/8+.
+(2026/12/22) Updated instantiation syntax for PHP 7/8+. Deprecated several `SucomForm` and `WpssoUser` methods.
 
 = 22.9.0 =
 
-(2026/12/20) Updated default notification timeouts. Removed the "Basic Options" and "All Options" toggle on setting pages. 
+(2026/12/20) Removed the "Basic Options" and "All Options" toggle on setting pages. Updated default notification timeouts.
 
 = 22.8.3 =
 

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.1\n"
+"Project-Id-Version: WPSSO Core 22.10.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -4378,7 +4378,7 @@ msgstr ""
 #: gettext/gettext-lib-config.php:519 gettext/gettext-lib-config.php:525
 #: gettext/gettext-lib-config.php:536 gettext/gettext-lib-config.php:555
 #: gettext/gettext-lib-config.php:563 gettext/gettext-lib-config.php:576
-#: lib/messages-tooltip-plugin.php:693 lib/users/add-person.php:101
+#: lib/messages-tooltip-plugin.php:693
 msgctxt "option value"
 msgid "[None]"
 msgstr ""
@@ -6940,7 +6940,7 @@ msgid "getting stamp.io ratings and reviews"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:238 gettext/gettext-lib-pro.php:249
-#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1856
+#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1861
 #: lib/pro/util/shorten.php:336 lib/pro/util/shorten.php:531
 #: lib/util-cache.php:669
 msgid "%s error:"
@@ -6973,60 +6973,60 @@ msgctxt "metadata title"
 msgid "%s Metadata"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1523
+#: lib/abstract/wp-meta.php:1522
 msgid "checking meta tags"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1594
+#: lib/abstract/wp-meta.php:1593
 msgctxt "metabox tab"
 msgid "Edit General"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1598
+#: lib/abstract/wp-meta.php:1597
 msgctxt "metabox tab"
 msgid "Edit Schema"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1601 lib/messages.php:290
+#: lib/abstract/wp-meta.php:1600 lib/messages.php:290
 msgctxt "metabox tab"
 msgid "Edit Media"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1605
+#: lib/abstract/wp-meta.php:1604
 msgctxt "metabox tab"
 msgid "Edit Visibility"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1606
+#: lib/abstract/wp-meta.php:1605
 msgctxt "metabox tab"
 msgid "Preview Social"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1607
+#: lib/abstract/wp-meta.php:1606
 msgctxt "metabox tab"
 msgid "Preview oEmbed"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1608
+#: lib/abstract/wp-meta.php:1607
 msgctxt "metabox tab"
 msgid "Validators"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1981
+#: lib/abstract/wp-meta.php:1975
 msgid "Nonce token validation failed for the submitted form (update ignored)."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2290
+#: lib/abstract/wp-meta.php:2284
 msgid "Another review cannot be the subject of a review."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2292 lib/abstract/wp-meta.php:2305
+#: lib/abstract/wp-meta.php:2286 lib/abstract/wp-meta.php:2299
 msgid ""
 "Please select a Schema type for the review subject that describes the "
 "subject being reviewed."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2303
+#: lib/abstract/wp-meta.php:2297
 msgid "Another claim review cannot be the subject of a claim review."
 msgstr ""
 
@@ -7401,7 +7401,7 @@ msgstr ""
 msgid "Network plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:928 lib/post.php:1209 lib/term.php:765 lib/user.php:776
+#: lib/admin.php:928 lib/post.php:1214 lib/term.php:775 lib/user.php:776
 msgid "Nonce token validation failed for %1$s action \"%2$s\"."
 msgstr ""
 
@@ -7609,16 +7609,16 @@ msgctxt "module name"
 msgid "comment"
 msgstr ""
 
-#: lib/comment.php:459
+#: lib/comment.php:474
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr ""
 
-#: lib/config.php:5501
+#: lib/config.php:5500
 msgctxt "plugin type"
 msgid "plugin"
 msgstr ""
 
-#: lib/config.php:5501
+#: lib/config.php:5500
 msgctxt "plugin type"
 msgid "add-on"
 msgstr ""
@@ -9861,13 +9861,13 @@ msgid ""
 "image_make_intermediate_size/"
 msgstr ""
 
-#: lib/media.php:1803 lib/register.php:318 lib/util-cache.php:481
+#: lib/media.php:1803 lib/register.php:317 lib/util-cache.php:481
 #: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
-#: lib/util.php:3586
+#: lib/util.php:3594
 msgid "%s warning:"
 msgstr ""
 
-#: lib/media.php:1804 lib/util.php:902 lib/util.php:3587
+#: lib/media.php:1804 lib/util.php:902 lib/util.php:3595
 msgid "longer than recommended max of %1$.3f secs"
 msgstr ""
 
@@ -10177,7 +10177,7 @@ msgid ""
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/messages-info.php:103 lib/users/add-person.php:177
+#: lib/messages-info.php:103 lib/users/add-person.php:163
 msgid "Contact Info"
 msgstr ""
 
@@ -11369,8 +11369,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1778 lib/user.php:1869
-#: lib/user.php:1996
+#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1805 lib/user.php:1896
+#: lib/user.php:2026
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -13618,7 +13618,7 @@ msgid ""
 "WooCommerce</a>."
 msgstr ""
 
-#: lib/messages.php:483 lib/register.php:327
+#: lib/messages.php:483 lib/register.php:326
 msgid ""
 "You are using %1$s version %2$s - <a href=\"%3$s\">this %1$s version is "
 "outdated, unsupported, possibly insecure</a>, and may lack important updates "
@@ -14864,140 +14864,140 @@ msgid ""
 "string."
 msgstr ""
 
-#: lib/post.php:1340
+#: lib/post.php:1345
 msgid "Checking %1$s for duplicate meta tags..."
 msgstr ""
 
-#: lib/post.php:1373
+#: lib/post.php:1378
 msgid "The webpage HTML retrieved from %1$s is %2$s bytes."
 msgstr ""
 
-#: lib/post.php:1376
+#: lib/post.php:1381
 msgid ""
 "This exceeds the maximum limit of %1$s bytes imposed by the Google crawler."
 msgstr ""
 
-#: lib/post.php:1379
+#: lib/post.php:1384
 msgid ""
 "If you do not reduce the webpage HTML size, Google will refuse to crawl this "
 "webpage."
 msgstr ""
 
-#: lib/post.php:1409
+#: lib/post.php:1414
 msgid "Retrieving the webpage HTML for %1$s took %2$s seconds."
 msgstr ""
 
-#: lib/post.php:1411
+#: lib/post.php:1416
 msgid ""
 "This exceeds the recommended limit of %1$s seconds (crawlers often time-out "
 "after %2$s seconds)."
 msgstr ""
 
-#: lib/post.php:1413
+#: lib/post.php:1418
 msgid "Please consider improving the speed of your site."
 msgstr ""
 
-#: lib/post.php:1414
+#: lib/post.php:1419
 msgid ""
 "As an added benefit, a faster site will also improve ranking in search "
 "results."
 msgstr ""
 
-#: lib/post.php:1428
+#: lib/post.php:1433
 msgid "Error retrieving content from <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: lib/post.php:1442
+#: lib/post.php:1447
 msgid "An %1$s tag was not found in <a href=\"%2$s\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1457
+#: lib/post.php:1462
 msgid "No %1$s HTML tags were found in <a href=\"%2$s\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1474
+#: lib/post.php:1479
 msgid ""
 "The %1$s meta tags and Schema markup section was not found in <a href=\"%2$s"
 "\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1477
+#: lib/post.php:1482
 msgid "Does a caching plugin or service need to be refreshed?"
 msgstr ""
 
-#: lib/post.php:1510
+#: lib/post.php:1515
 msgid "The PHP %1$s function failed to remove the %2$s meta tag section."
 msgstr ""
 
-#: lib/post.php:1512
+#: lib/post.php:1517
 msgid ""
 "This could indicate a problem with PHP's PCRE library, or an optimization "
 "plugin / service corrupting the webpage HTML."
 msgstr ""
 
-#: lib/post.php:1514
+#: lib/post.php:1519
 msgid ""
 "You should consider updating or having your hosting provider update your PHP "
 "installation and its PCRE library."
 msgstr ""
 
-#: lib/post.php:1534
+#: lib/post.php:1539
 msgid ""
 "Conflict detected - your theme or another plugin is adding %1$s to the head "
 "section of this webpage."
 msgstr ""
 
-#: lib/post.php:1553
+#: lib/post.php:1558
 msgid ""
 "An error occured parsing the head meta tags from <a href=\"%1$s\">%1$s</a> "
 "(no \"link\" or \"meta\" HTML tags were found)."
 msgstr ""
 
-#: lib/post.php:1555
+#: lib/post.php:1560
 msgid ""
 "The webpage may contain HTML syntax errors preventing PHP from successfully "
 "parsing the HTML document."
 msgstr ""
 
-#: lib/post.php:1558
+#: lib/post.php:1563
 msgid ""
 "Please review the <a href=\"%1$s\">W3C Markup Validator</a> results and "
 "correct any syntax errors."
 msgstr ""
 
-#: lib/post.php:1601
+#: lib/post.php:1606
 msgid "%1$d duplicate meta tags found."
 msgstr ""
 
-#: lib/post.php:1603
+#: lib/post.php:1608
 msgid "Check %1$d of %2$d failed (will retry)..."
 msgstr ""
 
-#: lib/post.php:1611
+#: lib/post.php:1616
 msgid "Awesome! No duplicate meta tags found."
 msgstr ""
 
-#: lib/post.php:1615
+#: lib/post.php:1620
 msgid "Debug option is enabled - will keep repeating duplicate check..."
 msgstr ""
 
-#: lib/post.php:1619
+#: lib/post.php:1624
 msgid "Check %1$d of %2$d successful..."
 msgstr ""
 
-#: lib/post.php:1815
+#: lib/post.php:1820
 msgid "ajax request invalid nonce"
 msgstr ""
 
-#: lib/post.php:1832
+#: lib/post.php:1837
 msgid "post id %s invalid for metadata"
 msgstr ""
 
-#: lib/post.php:1836
+#: lib/post.php:1841
 msgid "user id %s cannot edit post id %s"
 msgstr ""
 
-#: lib/post.php:2121
+#: lib/post.php:2126
 msgid "Insufficient privileges to edit %1$s ID %2$s."
 msgstr ""
 
@@ -15005,93 +15005,93 @@ msgstr ""
 msgid "Invalid user ID."
 msgstr ""
 
-#: lib/register.php:320 lib/register.php:328
+#: lib/register.php:319 lib/register.php:327
 msgid "%1$s requires %2$s version %3$s or higher and has been deactivated."
 msgstr ""
 
-#: lib/register.php:330
+#: lib/register.php:329
 msgid "Please upgrade %1$s before trying to re-activate the %2$s plugin."
 msgstr ""
 
-#: lib/register.php:339
+#: lib/register.php:338
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:340
+#: lib/register.php:339
 msgid "Page Tag"
 msgstr ""
 
-#: lib/register.php:341
+#: lib/register.php:340
 msgctxt "admin menu name"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:342
+#: lib/register.php:341
 msgid "All Page Tags"
 msgstr ""
 
-#: lib/register.php:343
+#: lib/register.php:342
 msgid "Edit Page Tag"
 msgstr ""
 
-#: lib/register.php:344
+#: lib/register.php:343
 msgid "View Page Tag"
 msgstr ""
 
-#: lib/register.php:345
+#: lib/register.php:344
 msgid "Update Page Tag"
 msgstr ""
 
-#: lib/register.php:346
+#: lib/register.php:345
 msgid "Add New Page Tag"
 msgstr ""
 
-#: lib/register.php:347
+#: lib/register.php:346
 msgid "New Page Tag Name"
 msgstr ""
 
-#: lib/register.php:348
+#: lib/register.php:347
 msgid "Parent Page Tag"
 msgstr ""
 
-#: lib/register.php:349
+#: lib/register.php:348
 msgid "Parent Page Tag:"
 msgstr ""
 
-#: lib/register.php:350
+#: lib/register.php:349
 msgid "Search Page Tags"
 msgstr ""
 
-#: lib/register.php:351
+#: lib/register.php:350
 msgid "Popular Page Tags"
 msgstr ""
 
-#: lib/register.php:352
+#: lib/register.php:351
 msgid "Separate page tags with commas"
 msgstr ""
 
-#: lib/register.php:353
+#: lib/register.php:352
 msgid "Add or remove page tags"
 msgstr ""
 
-#: lib/register.php:354
+#: lib/register.php:353
 msgid "Choose from the most used"
 msgstr ""
 
-#: lib/register.php:355
+#: lib/register.php:354
 msgid "No page tags found."
 msgstr ""
 
-#: lib/register.php:356
+#: lib/register.php:355
 msgid "← Back to page tags"
 msgstr ""
 
-#: lib/register.php:360
+#: lib/register.php:359
 msgctxt "taxonomy label"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:371
+#: lib/register.php:370
 msgctxt "taxonomy description"
 msgid "Tags for the page post type."
 msgstr ""
@@ -15440,7 +15440,7 @@ msgctxt "option label"
 msgid "Use Plugin MO Translations"
 msgstr ""
 
-#: lib/submenu/advanced.php:288 lib/util.php:3610
+#: lib/submenu/advanced.php:288 lib/util.php:3618
 msgctxt "option label"
 msgid "Disable Cache for Debugging"
 msgstr ""
@@ -15859,7 +15859,7 @@ msgctxt "module name"
 msgid "term"
 msgstr ""
 
-#: lib/term.php:1014
+#: lib/term.php:1024
 msgid "Insufficient privileges to edit term ID %1$s."
 msgstr ""
 
@@ -15899,168 +15899,168 @@ msgstr ""
 msgid "Availability"
 msgstr ""
 
-#: lib/user.php:208
+#: lib/user.php:210
 msgctxt "module name"
 msgid "user"
 msgstr ""
 
-#: lib/user.php:895
+#: lib/user.php:897
 msgid "Examples: Dr, Mrs, Mr."
 msgstr ""
 
-#: lib/user.php:901
+#: lib/user.php:903
 msgid "Examples: CPA, Esq., M.D., P.E., PhD., PMP, RN"
 msgstr ""
 
-#: lib/user.php:1007
+#: lib/user.php:1009
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1655
+#: lib/user.php:1682
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1705 lib/user.php:1780
+#: lib/user.php:1732 lib/user.php:1807
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1713
+#: lib/user.php:1740
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1753
+#: lib/user.php:1780
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1790 lib/user.php:1881 lib/util-cache.php:378
+#: lib/user.php:1817 lib/user.php:1908 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1791
+#: lib/user.php:1818
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1825
+#: lib/user.php:1852
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1826 lib/user.php:1927
+#: lib/user.php:1853 lib/user.php:1954
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1842 lib/user.php:1871
+#: lib/user.php:1869 lib/user.php:1898
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1850
+#: lib/user.php:1877
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1882
+#: lib/user.php:1909
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1926
+#: lib/user.php:1953
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:51 lib/users/add-person.php:92
-#: lib/users/add-person.php:275
+#: lib/users/add-person.php:49 lib/users/add-person.php:84
+#: lib/users/add-person.php:250
 msgid "You need a higher level of permission."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:53 lib/users/add-person.php:94
-#: lib/users/add-person.php:277
+#: lib/users/add-person.php:50 lib/users/add-person.php:85
+#: lib/users/add-person.php:251
 msgid "Sorry, you are not allowed to create users."
 msgstr ""
 
-#: lib/users/add-person.php:80
+#: lib/users/add-person.php:73
 msgid "Person added."
 msgstr ""
 
-#: lib/users/add-person.php:127
+#: lib/users/add-person.php:114
 msgid "Create a new person for use in Open Graph meta tags and Schema markup."
 msgstr ""
 
-#: lib/users/add-person.php:143
+#: lib/users/add-person.php:129
 msgid "Username"
 msgstr ""
 
-#: lib/users/add-person.php:144 lib/users/add-person.php:157
-#: lib/users/add-person.php:167
+#: lib/users/add-person.php:130 lib/users/add-person.php:143
+#: lib/users/add-person.php:153
 msgid "(required)"
 msgstr ""
 
-#: lib/users/add-person.php:149
+#: lib/users/add-person.php:135
 msgid "Usernames cannot be changed (without a plugin)."
 msgstr ""
 
-#: lib/users/add-person.php:156
+#: lib/users/add-person.php:142
 msgid "First Name"
 msgstr ""
 
-#: lib/users/add-person.php:166
+#: lib/users/add-person.php:152
 msgid "Last Name"
 msgstr ""
 
-#: lib/users/add-person.php:183
+#: lib/users/add-person.php:169
 msgid "Email"
 msgstr ""
 
-#: lib/users/add-person.php:191
+#: lib/users/add-person.php:177
 msgid "Website"
 msgstr ""
 
-#: lib/users/add-person.php:213
+#: lib/users/add-person.php:199
 msgid "About the person"
 msgstr ""
 
-#: lib/users/add-person.php:219
+#: lib/users/add-person.php:205
 msgid "Biographical Info"
 msgstr ""
 
-#: lib/users/add-person.php:228
+#: lib/users/add-person.php:214
 msgid "Add the Person"
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:338
+#: lib/users/add-person.php:308
 msgid "<strong>Error</strong>: Please enter a username."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:343
+#: lib/users/add-person.php:312
 msgid ""
 "<strong>Error</strong>: This username is invalid because it uses illegal "
 "characters. Please enter a valid username."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:348
+#: lib/users/add-person.php:316
 msgid ""
 "<strong>Error</strong>: This username is already registered. Please choose "
 "another one."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:353
+#: lib/users/add-person.php:320
 msgid "<strong>Error</strong>: Sorry, that username is not allowed."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:364
-msgid "<strong>Error</strong>: The email address isn&#8217;t correct."
+#: lib/users/add-person.php:325
+msgid "<strong>Error</strong>: Please enter a first name."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:370
+#: lib/users/add-person.php:330
+msgid "<strong>Error</strong>: Please enter a last name."
+msgstr ""
+
+#: lib/users/add-person.php:340
+msgid "<strong>Error</strong>: The email address is invalid."
+msgstr ""
+
+#: lib/users/add-person.php:344
 msgid ""
 "<strong>Error</strong>: This email is already registered, please choose "
 "another one."
@@ -16330,11 +16330,11 @@ msgstr ""
 msgid "Slow PHP function detected - %1$s took %2$.3f secs for %3$s (%4$s)."
 msgstr ""
 
-#: lib/util.php:914 lib/util.php:3591
+#: lib/util.php:914 lib/util.php:3599
 msgid "See %s for more information."
 msgstr ""
 
-#: lib/util.php:915 lib/util.php:3592
+#: lib/util.php:915 lib/util.php:3600
 msgid "Server request URI = %s"
 msgstr ""
 
@@ -16372,150 +16372,150 @@ msgid ""
 "the missing function installed."
 msgstr ""
 
-#: lib/util.php:3584
+#: lib/util.php:3592
 msgid "https://developer.wordpress.org/reference/hooks/%s/"
 msgstr ""
 
-#: lib/util.php:3588
+#: lib/util.php:3596
 msgid ""
 "Slow filter hook(s) detected - WordPress took %1$.3f secs to execute the "
 "\"%2$s\" filter (%3$s)."
 msgstr ""
 
-#: lib/util.php:3616
+#: lib/util.php:3624
 msgid ""
 "Slow filter hook(s) detected - the WordPress %1$s filter took %2$.3f seconds "
 "to execute."
 msgstr ""
 
-#: lib/util.php:3618
+#: lib/util.php:3626
 msgid ""
 "This is longer than the recommended maximum of %1$.3f seconds and may affect "
 "page load time."
 msgstr ""
 
-#: lib/util.php:3620
+#: lib/util.php:3628
 msgid ""
 "You should consider reviewing active plugin and theme functions hooked into "
 "the WordPress %1$s filter for slow and/or sub-optimal PHP code."
 msgstr ""
 
-#: lib/util.php:3622
+#: lib/util.php:3630
 msgid ""
 "Activating the %1$s plugin and enabling the %2$s option (to apply the filter "
 "consistently) may provide more information on the specific hooks or PHP code "
 "affecting performance."
 msgstr ""
 
-#: lib/util.php:4013
+#: lib/util.php:4021
 msgctxt "option label"
 msgid "Facebook Sharing Debugger"
 msgstr ""
 
-#: lib/util.php:4014
+#: lib/util.php:4022
 msgctxt "validator type"
 msgid "Open Graph"
 msgstr ""
 
-#: lib/util.php:4018
+#: lib/util.php:4026
 msgctxt "option label"
 msgid "Facebook Microdata Debug Tool"
 msgstr ""
 
-#: lib/util.php:4019
+#: lib/util.php:4027
 msgctxt "validator type"
 msgid "Microdata"
 msgstr ""
 
-#: lib/util.php:4023
+#: lib/util.php:4031
 msgctxt "option label"
 msgid "Google AMP Test"
 msgstr ""
 
-#: lib/util.php:4024
+#: lib/util.php:4032
 msgctxt "validator type"
 msgid "AMP Markup"
 msgstr ""
 
-#: lib/util.php:4028
+#: lib/util.php:4036
 msgctxt "option label"
 msgid "Google PageSpeed Insights"
 msgstr ""
 
-#: lib/util.php:4029
+#: lib/util.php:4037
 msgctxt "validator type"
 msgid "PageSpeed"
 msgstr ""
 
-#: lib/util.php:4033
+#: lib/util.php:4041
 msgctxt "option label"
 msgid "Google Rich Results Test"
 msgstr ""
 
-#: lib/util.php:4034
+#: lib/util.php:4042
 msgctxt "validator type"
 msgid "Rich Results"
 msgstr ""
 
-#: lib/util.php:4038
+#: lib/util.php:4046
 msgctxt "option label"
 msgid "LinkedIn Post Inspector"
 msgstr ""
 
-#: lib/util.php:4039
+#: lib/util.php:4047
 msgctxt "validator type"
 msgid "oEmbed Data"
 msgstr ""
 
-#: lib/util.php:4043
+#: lib/util.php:4051
 msgctxt "option label"
 msgid "Pinterest Rich Pins Validator"
 msgstr ""
 
-#: lib/util.php:4044
+#: lib/util.php:4052
 msgctxt "validator type"
 msgid "Rich Pins"
 msgstr ""
 
-#: lib/util.php:4048
+#: lib/util.php:4056
 msgctxt "option label"
 msgid "Schema Markup Validator"
 msgstr ""
 
-#: lib/util.php:4049
+#: lib/util.php:4057
 msgctxt "validator type"
 msgid "Schema Markup"
 msgstr ""
 
-#: lib/util.php:4053
+#: lib/util.php:4061
 msgctxt "option label"
 msgid "X (Twitter) Card Validator"
 msgstr ""
 
-#: lib/util.php:4054
+#: lib/util.php:4062
 msgctxt "validator type"
 msgid "X (Twitter) Card"
 msgstr ""
 
-#: lib/util.php:4059
+#: lib/util.php:4067
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr ""
 
-#: lib/util.php:4060
+#: lib/util.php:4068
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4130
+#: lib/util.php:4138
 msgid "%1$s for this %2$s"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4142
+#: lib/util.php:4150
 msgid "%1$s for %2$s ID %3$d"
 msgstr ""
 

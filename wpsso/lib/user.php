@@ -176,6 +176,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			static $local_fifo = array();
 
+			$user_id = is_numeric( $user_id ) ? (int) $user_id : 0;	// Just in case - cast as integer.
+
 			/*
 			 * Maybe return the array from the local cache.
 			 */
@@ -203,7 +205,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			/*
 			 * Common elements.
 			 */
-			$mod[ 'id' ]          = is_numeric( $user_id ) ? (int) $user_id : 0;	// Cast as integer.
+			$mod[ 'id' ]          = $user_id;	// Already cast as integer.
 			$mod[ 'name' ]        = 'user';
 			$mod[ 'name_transl' ] = _x( 'user', 'module name', 'wpsso' );
 			$mod[ 'obj' ]         =& $this;
@@ -283,16 +285,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				) );
 			}
 
+			/*
+			 * The current user ID can be 0 when the plugin is run by the scheduler.
+			 */
 			$user_id = false === $user_id ? get_current_user_id() : $user_id;
 
-			if ( empty( $user_id ) ) {
+			if ( empty( $user_id ) ) {	// Just in case - maybe merge defaults and return an array or key value.
 
-				if ( false !== $md_key ) {
-
-					return null;
-				}
-
-				return array();
+				return $this->return_options( $user_id, array(), $md_key, $merge_defs );
 			}
 
 			static $local_fifo = array();
@@ -357,7 +357,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 						self::update_meta( $user_exists_id, WPSSO_META_NAME, $md_opts );
 
-					} else apply_filters( 'wpsso_update_other_user_meta', $md_opts, $user_id );
+					} else do_action( 'wpsso_update_other_user_meta', $md_opts, $user_id );
 				}
 			}
 
@@ -871,6 +871,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function show_about_section( $user_id = 0 ) {
 
+			wp_nonce_field( WpssoAdmin::get_nonce_action(), WPSSO_NONCE_NAME );
+
 			foreach ( $this->p->cf[ 'opt' ][ 'user_about' ] as $about_key => $about_label ) {
 
 				if ( empty( $this->p->options[ 'plugin_user_about_' . $about_key ] ) ) {
@@ -1025,7 +1027,30 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$do_once[ $user_id ] = true;
 
-			if ( ! $this->user_can_edit( $user_id ) ) {
+			if ( empty( $user_id ) ) {	// Just in case.
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: user id is empty' );
+				}
+
+				return;
+
+			} elseif ( ! $this->verify_submit_nonce() ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: verify_submit_nonce failed' );
+				}
+
+				return;
+
+			} elseif ( ! $this->user_can_edit( $user_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit user id ' . $user_id );
+				}
 
 				return;
 			}
@@ -1518,7 +1543,9 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				if ( false === $user_id ) {
 
 					$users_args = array(
-						'role__not_in' => 'subscriber',	// Include all roles except subscribers.
+						'role__not_in' => array(	// Include all roles except subscribers.
+							'subscriber',
+						),
 						'order'        => 'DESC',	// Newest user first.
 						'orderby'      => 'ID',
 						'meta_key'     => $meta_key,	// The meta_key in the wp_usermeta table.
@@ -1629,7 +1656,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function user_can_edit( $user_id, $rel = false ) {
 
-			$capability = 'edit_user';
+			$capability = 'edit_user';	// Required to edit other users or to edit the current user's own profile.
 
 			if ( empty( $user_id ) ) {
 
@@ -1986,6 +2013,9 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			return $users;
 		}
 
+		/*
+		 * Add a 'Person (#)' link and filter to the user list page.
+		 */
 		public function add_person_view( $user_views ) {
 
 			$user_views    = array_reverse( $user_views );
@@ -1995,8 +2025,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$role_label_transl = _x( 'Person', 'user role', 'wpsso' );
 			$role_view         = add_query_arg( 'role', 'person', admin_url( 'users.php' ) );
-			$user_query        = new WP_User_Query( array( 'role' => 'person' ) );
-			$user_count        = $user_query->get_total();
+			
+			/*
+			 * Note that get_total() still works with just 1 returned user ID.
+			 */
+			$user_query = new WP_User_Query( array( 'role' => 'person', 'fields' => 'ID', 'number' => 1 ) );
+			$user_count = $user_query->get_total();
+
+			unset ( $user_query );
 
 			$user_views[ 'person' ] = '<a href="' . $role_view . '">' .  $role_label_transl . '</a> (' . $user_count . ')';
 			$user_views[ 'all' ]    = $all_view_link;

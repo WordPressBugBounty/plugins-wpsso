@@ -130,9 +130,9 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 					$mod[ 'comment_author_name' ] = $mod[ 'wp_obj' ]->comment_author;	// Comment author name.
 					$mod[ 'comment_author_url' ]  = $mod[ 'wp_obj' ]->comment_author_url;
 					$mod[ 'comment_parent' ]      = $mod[ 'wp_obj' ]->comment_parent;
-					$mod[ 'comment_time' ]        = mysql2date( 'c', $mod[ 'wp_obj' ]->comment_date_gmt );	// ISO 8601 date.
-					$mod[ 'comment_timestamp' ]   = mysql2date( 'U', $mod[ 'wp_obj' ]->comment_date_gmt );	// Unix timestamp.
-					$mod[ 'is_public' ]           = $mod[ 'wp_obj' ]->comment_approved ? true : false;
+					$mod[ 'comment_time' ]        = mysql2date( 'c', $mod[ 'wp_obj' ]->comment_date_gmt );		// ISO 8601 date.
+					$mod[ 'comment_timestamp' ]   = mysql2date( 'U', $mod[ 'wp_obj' ]->comment_date_gmt );		// Unix timestamp.
+					$mod[ 'is_public' ]           = '1' === $mod[ 'wp_obj' ]->comment_approved ? true : false;	// Not spam or trashed.
 
 					$comment_rating = self::get_meta( $mod[ 'id' ], WPSSO_META_RATING_NAME, $single = true );
 
@@ -200,6 +200,11 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 					'filter_opts' => $filter_opts,
 					'merge_defs'  => $merge_defs,
 				) );
+			}
+
+			if ( empty( $comment_id ) ) {	// Just in case - maybe merge defaults and return an array or key value.
+
+				return $this->return_options( $comment_id, array(), $md_key, $merge_defs );
 			}
 
 			static $local_fifo = array();
@@ -285,11 +290,6 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 					$md_opts = apply_filters( $filter_name, $md_opts, $mod );
 
-					/*
-					 * Hooked by several integration modules to provide information about the current content.
-					 * e-Commerce integration modules will provide information on their product (price,
-					 * condition, etc.) and disable these options in the Document SSO metabox.
-					 */
 					$filter_name = 'wpsso_get_' . $mod[ 'name' ] . '_options';
 
 					if ( $this->p->debug->enabled ) {
@@ -409,7 +409,10 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 				if ( ! empty( $comment->comment_post_ID ) ) {
 
-					$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
+					if ( isset( $this->p->post ) ) {	// Just in case.
+
+						$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
+					}
 				}
 			}
 		}
@@ -420,7 +423,10 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 				if ( ! empty( $comment->comment_post_ID ) ) {
 
-					$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
+					if ( isset( $this->p->post ) ) {	// Just in case.
+					
+						$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
+					}
 				}
 			}
 		}
@@ -444,7 +450,16 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 			$capability = 'edit_comment';
 
-			if ( ! current_user_can( $capability, $comment_id ) ) {
+			if ( empty( $comment_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: empty comment id provided.' );
+				}
+
+				return false;
+
+			} elseif ( ! current_user_can( $capability, $comment_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
