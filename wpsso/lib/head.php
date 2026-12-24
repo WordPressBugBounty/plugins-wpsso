@@ -368,6 +368,11 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 							$this->p->debug->log( 'head and content cache disabled for query arguments' );
 						}
 
+						/*
+						 * See WpssoUtilCache->__construct() which sets cache expiration to 0 (-1000
+						 * priority) if caching is disabled, and sets head markup caching to 1 hour (-1000
+						 * priority) if a known page caching plugin is detected.
+						 */
 						$this->p->util->add_plugin_filters( $this, array(
 							'cache_expire_head_markup' => '__return_zero',	// Used by WpssoHead->get_head_array().
 							'cache_expire_the_content' => '__return_zero',	// Used by WpssoPage->get_the_content().
@@ -406,7 +411,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 				$this->p->debug->log( 'cache salt = ' . $cache_salt );
 				$this->p->debug->log( 'cache id = ' . $cache_id );
 				$this->p->debug->log( 'cache index = ' . $cache_index );
-				$this->p->debug->log( 'read cache is ' . SucomUtil::get_bool_string( $read_cache ) );
+				$this->p->debug->log( 'read cache is ' . SucomUtil::get_pretty( $read_cache ) );
 			}
 
 			$cache_array = get_transient( $cache_id );
@@ -634,6 +639,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 		public function extract_head_info( array $head_tags, $mod = false ) {
 
 			$head_info = array();
+			$has_media = array();
 
 			foreach ( $head_tags as $mt ) {
 

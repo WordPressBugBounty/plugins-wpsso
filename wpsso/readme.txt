@@ -12,7 +12,7 @@ Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
 WC Tested Up To: 11.4.1
-Stable Tag: 22.10.2
+Stable Tag: 22.10.3
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,7 +271,53 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.3 (2026/12/24)**
+
+Please note that we've started a complete code review starting with WPSSO Core
+v22.10.0. We will be releasing minor version updates, as time permits, with a
+limited number of minor code changes. The code base for WPSSO Core is already
+very solid and reliable, but a complete code review should help us to make
+small performance and data sanitation improvements. 
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Improved user capability check in:
+		* `WpssoPage->add_admin_bar_menu_validate()`
+	* Renamed `SucomUtil::get_bool_string()` to `SucomUtil::get_pretty()` and added support for arrays and objects.
+	* Added sanitation for CSS style payload in `SucomNotice::get_notice_html()`.
+	* Added sanitation for include/exclude notice types in `SucomNotice::ajax_get_notices_json()`.
+	* Added methods:
+		* `WpssoAbstractWpMeta->get_user_can_edit_capability()`
+		* `WpssoComment->get_user_can_edit_capability()`
+		* `WpssoPost->get_user_can_edit_capability()`
+		* `WpssoTerm->get_user_can_edit_capability()`
+		* `WpssoUser->get_user_can_edit_capability()`
+	* Refactored methods: 
+		* `SucomUtil::format_human_bytes()` (props Gemini)
+		* `WpssoComment->user_can_edit()`
+		* `WpssoPost->user_can_edit()`
+		* `WpssoTerm->user_can_edit()`
+		* `WpssoUser->user_can_edit()`
+	* Added an `$offset` value reset in:
+		* `SucomUtilWP::get_users_ids()`
+		* `SucomUtilWP::get_users_names()`
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.37).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.2 (2026/12/23)**
+
+Please note that we've started a complete code review starting with WPSSO Core
+v22.10.0. We will be releasing minor version updates, as time permits, with a
+limited number of minor code changes. The code base for WPSSO Core is already
+very solid and reliable, but a complete code review should help us to make
+small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -306,6 +352,12 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 **Version 22.10.1 (2026/12/22)**
+
+Please note that we've started a complete code review starting with WPSSO Core
+v22.10.0. We will be releasing minor version updates, as time permits, with a
+limited number of minor code changes. The code base for WPSSO Core is already
+very solid and reliable, but a complete code review should help us to make
+small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -371,13 +423,17 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
+= 22.10.3 =
+
+(2026/12/24) Version 22.10.0 code review (cont.): Refactored and improved methods to get user names/IDs and validate user capabilities.
+
 = 22.10.2 =
 
-(2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class. Added checks for empty IDs when checking capabilities.
+(2026/12/23) Version 22.10.0 code review (cont.): Checks for empty IDs when getting options. URL sanitation when returning URLs in the `WpssoUtil` class. Checks for empty IDs when validating capabilities.
 
 = 22.10.1 =
 
-(2026/12/22) Updated instantiation syntax for PHP 7/8+. Deprecated several `SucomForm` and `WpssoUser` methods.
+(2026/12/22) Version 22.10.0 code review (cont.): Updated instantiation syntax for PHP 7/8+. Deprecated several `SucomForm` and `WpssoUser` methods.
 
 = 22.9.0 =
 
