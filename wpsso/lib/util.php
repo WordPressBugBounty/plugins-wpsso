@@ -615,7 +615,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 					case 'thumb':
 					case 'thumbnail':
 
-						return array( 'wpsso-' . $mixed );
+						return $sanitize ? array_intersect( $size_names, array( 'wpsso-thumbnail' ) ) : array( 'wpsso-thumbnail' );
 
 					case 'tc':
 					case 'twitter':
@@ -3829,7 +3829,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 					continue;
 				}
 
-				$old_key_preg = '/^' . $old_key . '(:disabled|:use|#.*|_[0-9]+)?$/';
+				$old_key_preg = '/^' . preg_quote( $old_key, '/' ) . '(:disabled|:use|#.*|_[0-9]+)?$/';
 
 				foreach ( preg_grep( $old_key_preg, array_keys( $opts ) ) as $old_key_matched ) {
 
@@ -3948,10 +3948,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 								$alt = empty( $alt_prefix ) ? $alt : $alt_prefix . ' ' . $alt;
 
-								/*
-								 * Maybe add a period after the image alt text.
-								 */
-								$alt_text .= ( strpos( $alt, '.' ) + 1 ) === strlen( $alt ) ? $alt . ' ' : $alt . '. ';
+								$alt_text .= '.' === substr( $alt, -1 ) ? $alt . ' ' : $alt . '. ';	// Maybe add a period.
 							}
 						}
 
@@ -3963,16 +3960,10 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 					$text = $alt_text;
 
-				} else {
-
-					$text = $text_stripped;
-				}
+				} else $text = $text_stripped;
 			}
 
-			/*
-			 * Replace 1+ spaces to a single space.
-			 */
-			$text = preg_replace( '/(\xC2\xA0|\s)+/s', ' ', $text );
+			$text = preg_replace( '/(\xC2\xA0|\s)+/s', ' ', $text );	// Replace 1+ spaces to a single space.
 
 			return trim( $text );
 		}

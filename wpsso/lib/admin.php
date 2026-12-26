@@ -28,7 +28,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 		protected $menu_id;
 		protected $menu_name;
 		protected $menu_lib;
-		protected $menu_ext;	// Lowercase acronyn for plugin or add-on.
+		protected $menu_ext;	// Lowercase acronym for plugin or add-on.
 		protected $menu_metaboxes;
 		protected $pagehook;
 		protected $pageref_url;
@@ -197,9 +197,9 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( $old_avail !== $new_avail ) {
 
-				$user_id = get_current_user_id();
+				$current_user_id = get_current_user_id();
 
-				WpssoRegister::do_multisite( $network_activation, array( $this->p->util->cache, 'schedule_refresh' ), $args = array( $user_id ) );
+				WpssoRegister::do_multisite( $network_activation, array( $this->p->util->cache, 'schedule_refresh' ), $args = array( $current_user_id ) );
 			}
 		}
 
@@ -253,14 +253,14 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( $old_value !== $new_value ) {
 
-				if ( $user_id = get_current_user_id() ) {
+				if ( $current_user_id = get_current_user_id() ) {
 
 					if ( 'home' === $option_name ) {
 
 						$notice_msg = sprintf( __( 'The Site Address URL value has been changed from %1$s to %2$s.', 'wpsso' ), $old_value, $new_value );
 						$notice_key = __FUNCTION__ . '_' . $option_name . '_' . $old_value . '_' . $new_value;
 
-						$this->p->notice->upd( $notice_msg, $user_id, $notice_key );
+						$this->p->notice->upd( $notice_msg, $current_user_id, $notice_key );
 					}
 				}
 
@@ -565,10 +565,10 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		protected function add_submenu_page( $parent_slug, $menu_id, $menu_title, $menu_lib, $menu_ext, $css_class = '' ) {
 
+			$pkg_info    = $this->p->util->get_pkg_info();	// Uses a local cache.
+			$page_title  = $pkg_info[ $menu_ext ][ 'short_pkg' ] . ' - ' . $menu_title;			// Define before wrapping title.
 			$css_class   = trim( 'wpsso-menu-item wpsso-' . $menu_id . ' ' . $css_class );
 			$menu_title  = '<div class="' . $css_class . ' menu-item-label">' . $menu_title . '</div>';	// Wrap the title string.
-			$pkg_info    = $this->p->util->get_pkg_info();	// Uses a local cache.
-			$page_title  = $pkg_info[ $menu_ext ][ 'short_pkg' ] . ' - ' . $menu_title;
 			$cf_wp_admin = $this->p->cf[ 'wp' ][ 'admin' ];
 			$capability  = isset( $cf_wp_admin[ $menu_lib ][ 'cap' ] ) ? $cf_wp_admin[ $menu_lib ][ 'cap' ] : 'manage_options';
 			$menu_slug   = 'wpsso-' . $menu_id;
@@ -623,10 +623,12 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 					if ( ! empty( $settings_page ) ) {
 
-						$action_links[] = '<a href="' . $settings_page_url . '">' . _x( 'Plugin Settings', 'plugin action link', 'wpsso' ) . '</a>';
+						$action_links[] = '<a href="' . esc_url( $settings_page_url ) . '">' .
+							_x( 'Plugin Settings', 'plugin action link', 'wpsso' ) . '</a>';
 					}
 
-					$action_links[] = '<a href="' . $addons_page_url . '">' . _x( 'Plugin Add-ons', 'plugin action link', 'wpsso' ) . '</a>';
+					$action_links[] = '<a href="' . esc_url( $addons_page_url ) . '">' .
+						_x( 'Plugin Add-ons', 'plugin action link', 'wpsso' ) . '</a>';
 
 					break;
 
@@ -634,7 +636,8 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 					if ( ! empty( $settings_page ) ) {
 
-						$action_links[] = '<a href="' . $settings_page_url . '">' . _x( 'Add-on Settings', 'plugin action link', 'wpsso' ) . '</a>';
+						$action_links[] = '<a href="' . esc_url( $settings_page_url ) . '">' .
+							_x( 'Add-on Settings', 'plugin action link', 'wpsso' ) . '</a>';
 					}
 
 					break;
@@ -805,11 +808,11 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		public function settings_saved_notice() {
 
-			$cache_md5_pre  = 'wpsso_h_';	// Use 'wpsso_cache_expire_head_markup' filter.
-			$cache_exp_secs = $this->p->util->get_cache_exp_secs( $cache_md5_pre, $cache_type = 'transient' );
-			$user_id        = get_current_user_id();
-			$notice_msg     = '<strong>' . __( 'Plugin settings have been saved.', 'wpsso' ) . '</strong>' . ' ';
-			$notice_key     = 'settings-saved';
+			$cache_md5_pre   = 'wpsso_h_';	// Use 'wpsso_cache_expire_head_markup' filter.
+			$cache_exp_secs  = $this->p->util->get_cache_exp_secs( $cache_md5_pre, $cache_type = 'transient' );
+			$current_user_id = get_current_user_id();
+			$notice_msg      = '<strong>' . __( 'Plugin settings have been saved.', 'wpsso' ) . '</strong>' . ' ';
+			$notice_key      = 'settings-saved';
 
 			if ( $cache_exp_secs > 0 ) {
 
@@ -822,7 +825,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				$notice_msg .= sprintf( __( 'You can %1$s or let the cache refresh over the next %2$s.', 'wpsso' ), $refresh_cache_link, $human_cache_exp );
 			}
 
-			$this->p->notice->upd( $notice_msg, $user_id, $notice_key );
+			$this->p->notice->upd( $notice_msg, $current_user_id, $notice_key );
 		}
 
 		public function save_site_settings() {
@@ -832,7 +835,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 			$setting_page     = SucomUtil::get_request_value( 'page', 'POST', $default_page );
 			$setting_page_url = $this->p->util->get_admin_url( $setting_page );
 
-			if ( empty( $_POST[ WPSSO_NONCE_NAME ] ) ) {	// WPSSO_NONCE_NAME is an md5() string.
+			if ( empty( $_POST[ WPSSO_NONCE_NAME ] ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -904,11 +907,12 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				$this->p->debug->mark();
 			}
 
-			$user_id      = get_current_user_id();
-			$action_query = 'wpsso-action';
-			$action_value = SucomUtil::get_request_value( $action_query ) ;		// POST or GET with sanitize_text_field().
-			$action_value = SucomUtil::sanitize_hookname( $action_value );
-			$nonce_value  = SucomUtil::get_request_value( WPSSO_NONCE_NAME ) ;	// POST or GET with sanitize_text_field().
+			$current_user_id = get_current_user_id();
+			$action_query    = 'wpsso-action';
+			$action_value    = SucomUtil::get_request_value( $action_query ) ;	// POST or GET with sanitize_text_field().
+			$action_value    = SucomUtil::sanitize_hookname( $action_value );
+			$nonce_value     = SucomUtil::get_request_value( WPSSO_NONCE_NAME ) ;	// POST or GET with sanitize_text_field().
+			$menu_ext        = empty( $this->menu_ext ) ? $this->p->id : $this->menu_ext;
 
 			$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
 
@@ -916,7 +920,12 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( ! empty( $action_value ) ) {
 
-				if ( empty( $nonce_value ) ) {	// WPSSO_NONCE_NAME is an md5() string.
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'admin action query value = ' . $action_value );
+				}
+
+				if ( empty( $nonce_value ) ) {
 
 					if ( $this->p->debug->enabled ) {
 
@@ -925,22 +934,26 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 				} elseif ( ! wp_verify_nonce( $nonce_value, WpssoAdmin::get_nonce_action() ) ) {
 
-					$notice_msg = sprintf( __( 'Nonce token validation failed for %1$s action "%2$s".', 'wpsso' ), 'admin', $action_value );
+					$notice_msg = sprintf( __( 'Nonce token validation failed for admin action "%1$s".', 'wpsso' ), $action_value );
 
-					$this->p->notice->err( $notice_msg, $user_id );
+					$this->p->notice->err( $notice_msg, $current_user_id );
+
+				/*
+				 * 'manage_options' is required to call an admin action from the "Tools and Actions" page (or any other settings page).
+				 */
+				} elseif ( ! current_user_can( 'manage_options' ) ) {
+
+					$notice_msg = sprintf( __( 'Insufficient privileges for admin action "%1$s".', 'wpsso' ), $action_value );
+
+					$this->p->notice->err( $notice_msg, $current_user_id );
 
 				} else {
-
-					if ( $this->p->debug->enabled ) {
-
-						$this->p->debug->log( 'action_value = ' . $action_value );
-					}
 
 					switch ( $action_value ) {
 
 						case 'refresh_cache':
 
-							$this->p->util->cache->schedule_refresh( $user_id );
+							$this->p->util->cache->schedule_refresh( $current_user_id );
 
 							break;
 
@@ -950,7 +963,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							$notice_msg = sprintf( __( '%s cache files have been cleared.', 'wpsso' ), $cleared_count );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -960,7 +973,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							$notice_msg = sprintf( __( '%s failed URL connections have been cleared.', 'wpsso' ), $cleared_count );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -970,7 +983,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							$notice_msg = sprintf( __( '%s database transients have been cleared.', 'wpsso' ), $cleared_count );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -980,7 +993,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							$notice_msg = sprintf( __( '%s expired transients have been cleared.', 'wpsso' ), $cleared_count );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -991,7 +1004,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 							$notice_msg = sprintf( __( '%s database transients have been cleared (shortened URLs preserved).', 'wpsso' ),
 								$cleared_count );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -1002,7 +1015,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 							$notice_msg = sprintf( __( '%s shortened URL database transients have been cleared.', 'wpsso' ),
 								$cleared_count );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -1014,7 +1027,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							$notice_msg = sprintf( __( '%s WordPress cron jobs have been cleared.', 'wpsso' ), $count_cron_jobs );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -1029,49 +1042,55 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							$notice_msg = __( 'The WordPress rewrite rules have been flushed.', 'wpsso' );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
 						case 'add_persons':
 
-							$this->p->user->schedule_add_person_role( $user_id );
+							$this->p->user->schedule_add_person_role( $current_user_id );
 
 							break;
 
 						case 'remove_persons':
 
-							$this->p->user->schedule_remove_person_role( $user_id );
+							$this->p->user->schedule_remove_person_role( $current_user_id );
 
 							break;
 
 						case 'reset_user_metabox_layout':
 
-							WpssoUser::delete_metabox_prefs( $user_id );
+							WpssoUser::delete_metabox_prefs( $current_user_id );
 
-							$user_obj = get_userdata( $user_id );
+							$user_obj = get_userdata( $current_user_id );
 
-							$user_name = $user_obj->display_name;
+							if ( $user_obj instanceof WP_User && isset( $user_obj->display_name ) ) {	// Just in case.
 
-							$notice_msg = sprintf( __( 'Metabox layout preferences for user ID #%d "%s" have been reset.', 'wpsso' ),
-								$user_id, $user_name );
+								$notice_msg = sprintf( __( 'Metabox layout preferences for user ID #%d "%s" have been reset.', 'wpsso' ),
+									$current_user_id, $user_obj->display_name );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							} else $notice_msg = sprintf( __( 'Metabox layout preferences for user ID #%d have been reset.', 'wpsso' ),
+								$current_user_id );
+
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
 						case 'reset_user_dismissed_notices':
 
-							$this->p->notice->reset_dismissed( $user_id );
+							$this->p->notice->reset_dismissed( $current_user_id );
 
-							$user_obj = get_userdata( $user_id );
+							$user_obj = get_userdata( $current_user_id );
 
-							$user_name = $user_obj->display_name;
+							if ( $user_obj instanceof WP_User && isset( $user_obj->display_name ) ) {	// Just in case.
 
-							$notice_msg = sprintf( __( 'Dismissed notices for user ID #%d "%s" have been reset.', 'wpsso' ),
-								$user_id, $user_name );
+								$notice_msg = sprintf( __( 'Dismissed notices for user ID #%d "%s" have been reset.', 'wpsso' ),
+									$current_user_id, $user_obj->display_name );
 
-							$this->p->notice->upd( $notice_msg, $user_id );
+							} else $notice_msg = sprintf( __( 'Dismissed notices for user ID #%d have been reset.', 'wpsso' ),
+								$current_user_id );
+
+							$this->p->notice->upd( $notice_msg, $current_user_id );
 
 							break;
 
@@ -1115,8 +1134,6 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 					}
 				}
 			}
-
-			$menu_ext = empty( $this->menu_ext ) ? $this->p->id : $this->menu_ext;
 
 			$this->get_form_object( $menu_ext );	// Return and maybe set/reset the WpssoAdmin->form value.
 
@@ -1230,7 +1247,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 			/*
 			 * Settings page wrapper.
 			 */
-			echo '<div id="' . $this->pagehook . '" class="wrap">' . "\n";
+			echo '<div id="' . esc_attr( $this->pagehook ) . '" class="wrap">' . "\n";
 
 			/*
 			 * Settings page header.
@@ -1288,7 +1305,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 					jQuery( '.if-js-closed' ).removeClass( 'if-js-closed' ).addClass( 'closed' );	// Postboxes that should be closed.
 
-					postboxes.add_postbox_toggles( '<?php echo $this->pagehook; ?>' );	// Postboxes setup.
+					postboxes.add_postbox_toggles( '<?php echo esc_js( $this->pagehook ); ?>' );	// Postboxes setup.
 				});
 
 			</script><?php
@@ -1311,14 +1328,17 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				 *
 				 * See https://www.php.net/manual/en/function.parse-str.php.
 				 */
-				parse_str( wp_parse_url( $url, PHP_URL_QUERY ), $parts );
+				if ( defined( 'PHP_URL_QUERY' ) && PHP_URL_QUERY ) {	// Just in case.
 
-				if ( strpos( $parts[ 'wp_http_referer' ], $referer_match ) ) {
+					parse_str( wp_parse_url( $url, PHP_URL_QUERY ), $parts );
 
-					// translators: Please ignore - translation uses a different text domain.
-					$this->p->notice->upd( __( 'Profile updated.' ) );
+					if ( isset( $parts[ 'wp_http_referer' ] ) && strpos( $parts[ 'wp_http_referer' ], $referer_match ) ) {
 
-					$url = add_query_arg( 'updated', true, $parts[ 'wp_http_referer' ] );
+						// translators: Please ignore - translation uses a different text domain.
+						$this->p->notice->upd( __( 'Profile updated.' ) );
+
+						$url = add_query_arg( 'updated', true, $parts[ 'wp_http_referer' ] );
+					}
 				}
 			}
 
@@ -1334,9 +1354,9 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 				case 'profile':
 
-					$user_id     = get_current_user_id();
-					$user_obj    = get_user_to_edit( $user_id );
-					$admin_color = get_user_option( 'admin_color', $user_id );	// Note that $user_id is the second argument.
+					$current_user_id = get_current_user_id();
+					$user_obj        = get_user_to_edit( $current_user_id );
+					$admin_color     = get_user_option( 'admin_color', $current_user_id );	// Note that $current_user_id is the second argument.
 
 					if ( empty( $admin_color ) ) {
 
@@ -1350,18 +1370,18 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 						$this->p->util->get_admin_url( $this->menu_id, null, 'users' ) :
 						$this->p->util->get_admin_url( $this->menu_id, null, $this->menu_lib );
 
-					echo '<form name="wpsso" id="' . $form_css_id . '" action="user-edit.php" method="post">' . "\n";
-					echo '<input type="hidden" name="wp_http_referer" value="' . $referer_admin_url . '" />' . "\n";
+					echo '<form name="wpsso" id="' . esc_attr( $form_css_id ) . '" action="user-edit.php" method="post">' . "\n";
+					echo '<input type="hidden" name="wp_http_referer" value="' . esc_url( $referer_admin_url ) . '" />' . "\n";
 					echo '<input type="hidden" name="action" value="update" />' . "\n";
-					echo '<input type="hidden" name="user_id" value="' . $user_id . '" />' . "\n";
-					echo '<input type="hidden" name="nickname" value="' . $user_obj->nickname . '" />' . "\n";
-					echo '<input type="hidden" name="email" value="' . $user_obj->user_email . '" />' . "\n";
-					echo '<input type="hidden" name="admin_color" value="' . $admin_color . '" />' . "\n";
-					echo '<input type="hidden" name="rich_editing" value="' . $user_obj->rich_editing . '" />' . "\n";
-					echo '<input type="hidden" name="comment_shortcuts" value="' . $user_obj->comment_shortcuts . '" />' . "\n";
-					echo '<input type="hidden" name="admin_bar_front" value="' . _get_admin_bar_pref( 'front', $user_id ) . '" />' . "\n";
+					echo '<input type="hidden" name="user_id" value="' . esc_attr( $current_user_id ) . '" />' . "\n";
+					echo '<input type="hidden" name="nickname" value="' . esc_attr( $user_obj->nickname ) . '" />' . "\n";
+					echo '<input type="hidden" name="email" value="' . esc_attr( $user_obj->user_email ) . '" />' . "\n";
+					echo '<input type="hidden" name="admin_color" value="' . esc_attr( $admin_color ) . '" />' . "\n";
+					echo '<input type="hidden" name="rich_editing" value="' . esc_attr( $user_obj->rich_editing ) . '" />' . "\n";
+					echo '<input type="hidden" name="comment_shortcuts" value="' . esc_attr( $user_obj->comment_shortcuts ) . '" />' . "\n";
+					echo '<input type="hidden" name="admin_bar_front" value="' . esc_attr( _get_admin_bar_pref( 'front', $current_user_id ) ) . '" />' . "\n";
 
-					wp_nonce_field( 'update-user_' . $user_id );
+					wp_nonce_field( 'update-user_' . $current_user_id );
 
 					break;
 
@@ -1371,7 +1391,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				case 'submenu':
 				case 'tools':
 
-					echo '<form name="wpsso" id="' . $form_css_id . '" action="options.php" method="post">' . "\n";
+					echo '<form name="wpsso" id="' . esc_attr( $form_css_id ) . '" action="options.php" method="post">' . "\n";
 
 					settings_fields( 'wpsso_settings' );
 
@@ -1379,8 +1399,9 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 				case 'sitesubmenu':
 
-					echo '<form name="wpsso" id="' . $form_css_id . '" action="edit.php?action=' . WPSSO_SITE_OPTIONS_NAME . '" method="post">' . "\n";
-					echo '<input type="hidden" name="page" value="' . $this->menu_id . '" />' . "\n";
+					echo '<form name="wpsso" id="' . esc_attr( $form_css_id ) . '" action="edit.php?action=' .
+						WPSSO_SITE_OPTIONS_NAME . '" method="post">' . "\n";
+					echo '<input type="hidden" name="page" value="' . esc_attr( $this->menu_id ) . '" />' . "\n";
 
 					break;
 
@@ -1662,7 +1683,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				$notice_msg = sprintf( __( 'The %s plugin is not active and/or not found.', 'wpsso' ), $pkg_info[ 'wpsso' ][ 'name' ] );
 				$notice_key = 'wpsso-not-found';
 
-				$this->p->notice->err( $notice_msg, $user_id = null, $notice_key );
+				$this->p->notice->err( $notice_msg, $current_user_id = null, $notice_key );
 
 				return false;
 			}
@@ -1934,10 +1955,27 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		public function export_plugin_settings_json() {
 
+			if ( ! current_user_can( 'manage_options' ) ) {	// Just in case.
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'insufficient privs to export plugin settings' );
+				}
+
+				$this->p->notice->err( __( 'Insufficient privileges to export plugin settings.', 'wpsso' ) );
+
+				return false;
+			}
+
 			$date_slug    = date( 'YmdHiT' );
 			$home_slug    = SucomUtil::sanitize_hookname( preg_replace( '/^.*\/\//', '', get_home_url() ) );
 			$mime_type_gz = 'application/x-gzip';
-			$file_name_gz = WpssoConfig::get_version( $add_slug = true ) . '-' . $home_slug . '-' . $date_slug . '.json.gz';
+
+			/*
+			 * Example: wpsso-22.10.4-adm_surniaulula_com-202612250346UTC.json.gz
+			 */
+			$file_name_gz = SucomUtil::sanitize_file_name( WpssoConfig::get_version( $add_slug = true ) . '-' . $home_slug . '-' . $date_slug . '.json.gz' );
+
 			$opts_encoded = wp_json_encode( $this->p->options );
 			$gzdata       = gzencode( $opts_encoded, 9, FORCE_GZIP );
 			$filesize     = strlen( $gzdata );
@@ -1945,11 +1983,8 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 			$chunksize    = 1024 * 32;	// 32kb per fread().
 
 			session_write_close();
-
 			ignore_user_abort();
-
 			set_time_limit( 300 );	// 5 minutes.
-
 			ini_set( 'zlib.output_compression', 0 );
 
 			if ( function_exists( 'apache_setenv' ) ) {
@@ -1963,7 +1998,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 			/*
 			 * Remove all dots, except last one, for MSIE clients.
 			 */
-			if ( strstr( $_SERVER[ 'HTTP_USER_AGENT' ], 'MSIE' ) ) {
+			if ( isset( $_SERVER[ 'HTTP_USER_AGENT' ] ) && strstr( $_SERVER[ 'HTTP_USER_AGENT' ], 'MSIE' ) ) {
 
 				$file_name_gz = preg_replace( '/\./', '%2e', $file_name_gz, substr_count( $file_name_gz, '.' ) - 1 );
 			}
@@ -1989,7 +2024,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				header( 'Pragma: no-cache' );
 			}
 
-			header( 'Content-Type: application/' . $mime_type_gz );
+			header( 'Content-Type: ' . $mime_type_gz );
 			header( 'Content-Disposition: ' . $disposition . '; filename="' . $file_name_gz . '"' );
 			header( 'Content-Transfer-Encoding: binary' );
 			header( 'Content-Length: ' . $filesize );
@@ -2005,9 +2040,29 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		public function import_plugin_settings_json() {
 
-			$mime_type_gz  = 'application/x-gzip';
+			if ( ! current_user_can( 'manage_options' ) ) {	// Just in case.
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'insufficient privs to import plugin settings' );
+				}
+
+				$this->p->notice->err( __( 'Insufficient privileges to import plugin settings.', 'wpsso' ) );
+
+				return false;
+			}
+
 			$dot_file_ext  = '.json.gz';
 			$max_file_size = 100000;	// 100K.
+			$upload_errors = array(
+				UPLOAD_ERR_INI_SIZE   => _x( 'The uploaded file exceeds the upload_max_filesize directive in php.ini.', 'upload error', 'wpsso' ),
+				UPLOAD_ERR_FORM_SIZE  => _x( 'The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form.', 'upload error', 'wpsso' ),
+				UPLOAD_ERR_PARTIAL    => _x( 'The uploaded file was only partially uploaded.', 'upload error', 'wpsso' ),
+				UPLOAD_ERR_NO_FILE    => _x( 'No file was uploaded.', 'upload error', 'wpsso' ),
+				UPLOAD_ERR_NO_TMP_DIR => _x( 'Missing a temporary folder.', 'upload error', 'wpsso' ),
+				UPLOAD_ERR_CANT_WRITE => _x( 'Error writing to target directory.', 'upload error', 'wpsso' ),
+				UPLOAD_ERR_EXTENSION  => _x( 'A PHP extension stopped the file upload.', 'upload error', 'wpsso' ),
+			);
 
 			if ( ! isset( $_FILES[ 'file' ][ 'error' ] ) ) {
 
@@ -2018,36 +2073,36 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 				return false;
 
-			} elseif ( $_FILES[ 'file' ][ 'error' ] === UPLOAD_ERR_NO_FILE ) {
+			} elseif ( ! empty( $upload_errors[ $_FILES[ 'file' ][ 'error' ] ] ) ) {
 
-				$this->p->notice->err( sprintf( __( 'Please select a %1$s settings file to import.', 'wpsso' ), $dot_file_ext ) );
-
-				return false;
-
-			} elseif ( $_FILES[ 'file' ][ 'type' ] !== 'application/x-gzip' ) {
-
-				$this->p->notice->err( sprintf( __( 'The %1$s settings file to import must be an "%2$s" mime type.', 'wpsso' ),
-					$dot_file_ext, $mime_type_gz ) );
+				$this->p->notice->err( $upload_errors[ $_FILES[ 'file' ][ 'error' ] ] );
 
 				return false;
 
 			} elseif ( $_FILES[ 'file' ][ 'size' ] > $max_file_size ) {	// Just in case.
 
-				$this->p->notice->err( sprintf( __( 'The %1$s settings file is larger than the maximum of %2$d bytes allowed.', 'wpsso' ),
+				$this->p->notice->err( sprintf( _x( 'The %1$s settings file is larger than the maximum of %2$d bytes allowed.', 'upload error', 'wpsso' ),
 					$dot_file_ext, $max_file_size ) );
+
+				return false;
+
+			} elseif ( ! is_uploaded_file( $_FILES[ 'file' ][ 'tmp_name' ] ) ) {	// Just in case.
+
+				$this->p->notice->err( _x( 'The uploaded file path and/or name is invalid.', 'upload error', 'wpsso' ) );
 
 				return false;
 			}
 
 			$gzdata = file_get_contents( $_FILES[ 'file' ][ 'tmp_name' ] );
 
-			@unlink( $_FILES[ 'file' ][ 'tmp_name' ] );
+			@unlink( $_FILES[ 'file' ][ 'tmp_name' ] );	// No longer needed.
 
-			$opts_encoded = gzdecode( $gzdata );
+			$opts_encoded = gzdecode( $gzdata );	// Returns false on error.
 
-			if ( empty( $opts_encoded ) ) {	// false or empty array.
+			if ( empty( $opts_encoded ) ) {	// False or empty array.
 
-				$this->p->notice->err( sprintf( __( 'The %1$s settings file is appears to be empty or corrupted.', 'wpsso' ), $dot_file_ext ) );
+				$this->p->notice->err( sprintf( _x( 'The %1$s settings archive file appears to be empty or corrupted.', 'upload error', 'wpsso' ),
+					$dot_file_ext ) );
 
 				return false;
 			}
@@ -2056,18 +2111,31 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( empty( $opts ) || ! is_array( $opts ) ) {	// false or empty array.
 
-				$this->p->notice->err( sprintf( __( 'The %1$s settings file could not be decoded into a settings array.', 'wpsso' ), $dot_file_ext ) );
+				$this->p->notice->err( sprintf( _x( 'The %1$s settings could not be decoded into a settings array.', 'upload error', 'wpsso' ),
+					$dot_file_ext ) );
 
 				return false;
 			}
 
-			$this->p->options = $this->p->opt->check_options( WPSSO_OPTIONS_NAME, $opts );
+			$defs = $this->p->opt->get_defaults();
+			$opts = $this->p->opt->check_options( WPSSO_OPTIONS_NAME, $opts, $network = false, $doing_import = true );
+			$opts = $this->p->opt->sanitize( $opts, $defs, $network = false );
 
-			$this->p->opt->save_options( WPSSO_OPTIONS_NAME, $opts, $network = false );
+			/*
+			 * May add a 'Plugin settings have been upgraded and saved.' notice message.
+			 */
+			$saved = $this->p->opt->save_options( WPSSO_OPTIONS_NAME, $opts, $network = false );	// Sets $this->p->options.
 
-			$this->p->notice->upd( __( 'Import of plugin and add-on settings is complete.', 'wpsso' ) );
+			if ( $saved ) {
 
-			return true;
+				$this->p->notice->upd( __( 'Import of plugin and add-on settings is complete.', 'wpsso' ) );
+
+				return true;
+			}
+
+			$this->p->notice->err( __( 'Import of plugin and add-on settings has failed.', 'wpsso' ) );
+
+			return false;
 		}
 
 		public function get_menu_title() {

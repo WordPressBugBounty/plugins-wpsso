@@ -99,11 +99,7 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 
 			if ( is_multisite() && $sitewide ) {
 
-				global $wpdb;
-
-				$query = 'SELECT blog_id FROM ' . $wpdb->blogs;
-
-				$blog_ids = $wpdb->get_col( $query );
+				$blog_ids = get_sites( array( 'fields' => 'ids', 'number' => 0 ) );
 
 				foreach ( $blog_ids as $blog_id ) {
 
@@ -114,10 +110,7 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 					restore_current_blog();
 				}
 
-			} else {
-
-				call_user_func_array( $method, array( $args ) );
-			}
+			} else call_user_func_array( $method, array( $args ) );
 		}
 
 		private function activate_plugin() {
@@ -182,7 +175,8 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 		private static function uninstall_plugin() {
 
 			$blog_id = get_current_blog_id();
-			$opts    = get_option( WPSSO_OPTIONS_NAME, array() );
+
+			$opts = defined( 'WPSSO_OPTIONS_NAME' ) ? get_option( WPSSO_OPTIONS_NAME, array() ) : array();
 
 			if ( defined( 'WPSSO_CACHE_DIR' ) && is_dir( WPSSO_CACHE_DIR ) && is_readable( WPSSO_CACHE_DIR ) ) {	// Just in case.
 
@@ -217,12 +211,8 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 					}
 
 					foreach ( array(
-						'WPSSO_META_NAME'              => '_wpsso_meta',
-						'WPSSO_META_ATTACHED_NAME'     => '_wpsso_meta_attached',
-						'WPSSORAR_META_ALLOW_RATINGS'  => '_wpsso_allow_ratings',
-						'WPSSORAR_META_AVERAGE_RATING' => '_wpsso_average_rating',
-						'WPSSORAR_META_RATING_COUNTS'  => '_wpsso_rating_counts',
-						'WPSSORAR_META_REVIEW_COUNT'   => '_wpsso_review_count',
+						'WPSSO_META_NAME'          => '_wpsso_meta',
+						'WPSSO_META_ATTACHED_NAME' => '_wpsso_meta_attached',
 					) as $const_name => $def_meta_key ) {
 
 						$meta_key = SucomUtil::get_const( $const_name, $def_meta_key );
@@ -268,9 +258,7 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 
 		private static function check_required( $cf ) {
 
-			$plugin_name    = $cf[ 'plugin' ][ 'wpsso' ][ 'name' ];
-			$plugin_short   = $cf[ 'plugin' ][ 'wpsso' ][ 'short' ];
-			$plugin_version = $cf[ 'plugin' ][ 'wpsso' ][ 'version' ];
+			$plugin_name = $cf[ 'plugin' ][ 'wpsso' ][ 'name' ];
 
 			foreach ( array( 'wp', 'php' ) as $key ) {
 
