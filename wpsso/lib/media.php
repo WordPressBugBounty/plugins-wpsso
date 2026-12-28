@@ -1976,8 +1976,7 @@ if ( ! class_exists( 'WpssoMedia' ) ) {
 		 * See WpssoEditMedia->filter_mb_sso_edit_media_twitter_rows() for 'pid'.
 		 * See WpssoEditMedia->filter_mb_sso_edit_media_schema_rows() for 'pid'.
 		 * See WpssoEditMedia->filter_mb_sso_edit_media_pinterest_rows() for 'pid'.
-		 * See WpssoProAdminEdit->filter_mb_sso_edit_media_prio_video_rows() for 'og_vid_url', 'og_vid_title',
-		 * 	'og_vid_desc', 'og_vid_stream_url', 'og_vid_width', 'og_vid_height', 'og_vid_upload'.
+		 * See WpssoProAdminEdit->filter_mb_sso_edit_media_prio_video_rows() for 'og_vid_url', 'og_vid_title', 'og_vid_desc', 'og_vid_stream_url', 'og_vid_width', 'og_vid_height', 'og_vid_upload'.
 		 * See WpssoRrssbSubmenuSharePinterest->get_html() for 'og_img_url'.
 		 */
 		public function get_media_info( $size_name, array $media_request, array $mod, $md_pre = 'og', $mt_pre = 'og' ) {
@@ -3155,7 +3154,7 @@ if ( ! class_exists( 'WpssoMedia' ) ) {
 			$curl_opts = array(
 				'CURLOPT_USERAGENT'      => WPSSO_PHP_CURL_USERAGENT_FACEBOOK,
 				'CURLOPT_COOKIELIST'     => 'ALL',		// Erases all cookies held in memory.
-				'CURLOPT_CACHE_THROTTLE' => $throttle_secs,	// Internal curl option.
+				'CURLOPT_CACHE_THROTTLE' => $throttle_secs,	// A custom SucomCache cURL option used to throttle host connections.
 			);
 
 			if ( $this->p->notice->is_admin_pre_notices() ) {

@@ -12,7 +12,7 @@ Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
 WC Tested Up To: 11.4.1
-Stable Tag: 22.10.5
+Stable Tag: 22.10.6
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,6 +271,47 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.6 (2026/12/28)**
+
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* Fixed `SucomForm->get_input()` $tabidx check.
+	* Fixed `SucomForm->get_input_image_upload_locale()` arguments for return call.
+	* Fixed `SucomForm->get_input_image_url_locale()` arguments for return call.
+	* Fixed `SucomForm->get_no_input_image_upload_locale()` arguments for return call.
+	* Fixed `SucomForm->get_no_input_image_url_locale()` arguments for return call.
+* **Developer Notes**
+	* Improved `SucomBitly` error handling.
+	* Improved `SucomCache->maybe_throttle_host()` iteration.
+	* Improved `SucomDebug` session start for debug log.
+	* Improved `SucomEducationLevels` to create associative array only once.
+	* Improved `SucomErrorException` and `WpssoErrorException` argument matching and checks.
+	* Improced `SucomGetText` to escape single quotes and backslashes in text.
+	* Minor revision to `SucomCountryCodes` country names.
+	* Minor revision to `SucomCurrencies` acronyms.
+	* Minor revision to `SucomDashicons` for latest dashicons.
+	* Removed unused methods:
+		* `SucomForm->get_date_time_tz`
+		* `SucomForm->get_no_checkbox_options`
+		* `SucomForm->get_no_date_time_tz`
+		* `SucomForm->get_no_input_options`
+		* `SucomForm->get_no_input_date_options`
+		* `SucomForm->get_no_radio()`
+		* `SucomForm->get_no_select_country_options`
+		* `SucomForm->get_no_select_options`
+		* `SucomForm->get_no_select_time_options`
+		* `SucomForm->get_no_select_time_options_none`
+		* `SucomForm->get_no_textarea_options`
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.37).
+	* WordPress v6.0 (recommended v7.2).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.5 (2026/12/26)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
@@ -441,25 +482,11 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* WordPress v6.0 (recommended v7.1.5).
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
-**Version 22.8.3 (2026/12/08)**
-
-* **New Features**
-	* None.
-* **Improvements**
-	* None.
-* **Bugfixes**
-	* Fixed validation of uploaded image ID strings as numbers.
-	* Fixed XSS vulnerability in `SucomUtil::get_url()` (props KAIS0ps).
-* **Developer Notes**
-	* Replaced `Number.isInteger()` by `!isNaN()`.
-	* Added extra sanitation to the `SucomUtil::get_url()` method.
-	* Added `JSON_HEX_TAG` flag by default to `WpssoUtil->json_format()` method.
-* **Requires At Least**
-	* PHP v7.4.33 (recommended v8.2.36).
-	* WordPress v6.0 (recommended v7.1.5).
-	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
-
 == Upgrade Notice ==
+
+= 22.10.6 =
+
+(2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in the `SucomForm` input methods.
 
 = 22.10.5 =
 
@@ -484,8 +511,4 @@ Please note that we've started a complete code review starting with WPSSO Core v
 = 22.9.0 =
 
 (2026/12/20) Removed the "Basic Options" and "All Options" toggle on setting pages. Updated default notification timeouts.
-
-= 22.8.3 =
-
-(2026/12/08) Fixed validation of uploaded image ID strings as numbers.
 
