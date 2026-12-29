@@ -12,7 +12,7 @@ Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
 WC Tested Up To: 11.4.1
-Stable Tag: 22.10.6
+Stable Tag: 22.10.7
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,9 +271,9 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.6 (2026/12/28)**
+**Version 22.10.7 (2026/12/28)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -285,6 +285,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* Fixed `SucomForm->get_input_image_url_locale()` arguments for return call.
 	* Fixed `SucomForm->get_no_input_image_upload_locale()` arguments for return call.
 	* Fixed `SucomForm->get_no_input_image_url_locale()` arguments for return call.
+	* Fixed qQtip2 jQuery library syntax (to be replaced soon).
 * **Developer Notes**
 	* Improved `SucomBitly` error handling.
 	* Improved `SucomCache->maybe_throttle_host()` iteration.
@@ -314,7 +315,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 **Version 22.10.5 (2026/12/26)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -332,7 +333,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 **Version 22.10.4 (2026/12/25)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -364,7 +365,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 **Version 22.10.3 (2026/12/24)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -400,7 +401,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 **Version 22.10.2 (2026/12/23)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -436,7 +437,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 **Version 22.10.1 (2026/12/22)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -484,7 +485,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.6 =
+= 22.10.7 =
 
 (2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in the `SucomForm` input methods.
 
