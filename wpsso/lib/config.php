@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			),
 			'plugin' => array(
 				'wpsso' => array(			// Plugin acronym.
-					'version'     => '22.10.7',	// Plugin version.
+					'version'     => '22.10.8',	// Plugin version.
 					'opt_version' => '1050',	// Increment when changing default option values.
 					'short'       => 'WPSSO Core',	// Short plugin name.
 					'name'        => 'WPSSO Core',
@@ -2672,7 +2672,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			 */
 			'jquery-qtip' => array(
 				'label'   => 'jQuery qTip',
-				'version' => '3.0.3',
+				'version' => '3.0.3-20261230',
 			),
 
 			/*
