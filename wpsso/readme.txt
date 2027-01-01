@@ -12,7 +12,7 @@ Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
 WC Tested Up To: 11.4.2
-Stable Tag: 22.10.8
+Stable Tag: 22.10.9
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
 
@@ -271,6 +271,23 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.9 (2027/01/01)**
+
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
+
+* **New Features**
+	* None.
+* **Improvements**
+	* Updated gating checks and loading performance of the admin classes (admin.php, admin-head.php, etc.).
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.37).
+	* WordPress v6.0 (recommended v7.2).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.8 (2026/12/30)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
@@ -501,6 +518,10 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.10.9 =
+
+(2027/01/01) v22.10.0 code review (cont.): Updated gating checks and loading performance of the admin classes (admin.php, admin-head.php, etc.).
 
 = 22.10.8 =
 
